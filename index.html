@@ -3,27 +3,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="x-version" content="movil-2026-12-09-v2">
 <title>Comparativo Interactivo de Técnicas Especiales de Investigación</title>
 <style>
+:root { --ink:#1f2933; --muted:#52606d; --navy:#2c3e50; --line:#d9dee4; --bg:#f4f6f8; --c-lfcdo:#C0392B; --c-ini:#E67E22; --c-cnpp:#27AE60; }
 * { box-sizing: border-box; }
-html, body { max-width: 100%; overflow-x: hidden; }
-body { font-family: Arial, sans-serif; margin: 0; padding: 8px; background: #f4f6f8; color:#222; }
-h1 { color: #2c3e50; text-align: center; font-size: clamp(16px, 3.2vw, 22px); margin: 8px 0; }
-h2 { color:#2c3e50; font-size: clamp(14px,2.4vw,17px); margin: 6px 0 8px; }
-h3 { font-size: 13px; margin: 0 0 4px; color:#2c3e50; }
-.box { background: white; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); width: 100%; }
-.hint { text-align: center; color: #e67e22; font-size: 12px; margin: 4px 0 8px 0; }
-#radar { width: 100%; height: clamp(420px, 70vw, 720px); }
-.umbrales { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
-.umb { border-left: 4px solid #2c3e50; padding: 4px 8px; font-size: 12.5px; line-height: 1.4; }
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; margin: 0; padding: 10px; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1280px; margin: 0 auto; }
+h1 { color: var(--navy); text-align: center; font-size: clamp(17px, 3.4vw, 24px); line-height: 1.3; margin: 8px 0 12px; }
+h2 { color: var(--navy); font-size: clamp(15px, 2.6vw, 18px); margin: 4px 0 8px; }
+h3 { font-size: 14px; margin: 0 0 4px; color: var(--navy); }
+.box { background: #fff; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; box-shadow: 0 1px 6px rgba(0,0,0,.09); width: 100%; min-width: 0; }
+.hint { text-align: center; color: #8a4b08; font-size: 13px; margin: 2px 0 8px; }
+a { color: #1a5c8c; overflow-wrap: anywhere; }
+.umbrales { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+.umb { border-left: 4px solid var(--navy); padding: 4px 10px; font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; }
 .umb:nth-child(1) { border-color:#C0392B; } .umb:nth-child(2) { border-color:#E67E22; } .umb:nth-child(3) { border-color:#27AE60; }
-.umb p { margin: 0 0 4px; } .src { color:#666; font-style: italic; }
-.method { font-size: 12.5px; line-height: 1.45; }
-.method ul { margin: 4px 0 6px 18px; padding:0; }
-.table-wrap { width: 100%; overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; table-layout: fixed; }
-th { background: #2c3e50; color: white; padding: 6px 4px; font-size: 11px; position: sticky; top: 0; text-align: left; vertical-align: bottom; }
-td { border: 1px solid #ddd; padding: 5px 5px; font-size: 11px; line-height: 1.35; vertical-align: top; overflow-wrap: anywhere; hyphens: auto; }
+.umb p { margin: 0 0 6px; } .src { color: #52606d; font-style: italic; }
+.method { font-size: 13.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.method ul { margin: 4px 0 6px 18px; padding: 0; }
+.verif { color: #b03a2e; font-weight: bold; }
+.notas { font-size: 13.5px; line-height: 1.55; margin: 4px 0 8px 20px; padding: 0; overflow-wrap: anywhere; }
+.notas li { margin-bottom: 5px; }
+.leyenda { font-size: 12.5px; color: #52606d; font-style: italic; text-align: center; border-top: 1px solid var(--line); padding-top: 8px; margin: 10px 0 0; }
+.small { font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.small ul { padding-left: 20px; }
+.cjnote { text-align: center; color: #3e4c59; margin: 6px 0 8px; font-size: 13px; }
+.tesis { border-left: 4px solid #C0392B; background: #fdf3f2; padding: 8px 12px; margin: 8px 0; font-size: 14px; }
+.lim { color: #3e4c59; }
+.ptitle { text-align: center; margin: 4px 0 6px; font-weight: bold; color: var(--navy); font-size: clamp(14px, 2vw, 18px); }
+/* Radar */
+.panels { display: block; }
+.panel { width: 100%; height: clamp(500px, 62vw, 760px); overflow: hidden; }
+.inner { width: 100%; height: 100% !important; }
+.series { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 4px 0 6px; }
+.chip, .ctl button { font: inherit; font-size: 13px; line-height: 1.2; color: var(--ink); background: #fff; border: 1px solid #9aa5b1; border-radius: 999px; padding: 7px 12px; min-height: 36px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.chip .sw { width: 12px; height: 12px; border-radius: 50%; border: 2px solid currentColor; display: inline-block; }
+.chip[aria-pressed="true"] { background: #eef3f8; border-color: var(--navy); font-weight: 600; }
+.chip[aria-pressed="true"] .sw { background: currentColor; }
+.chip[aria-pressed="false"] { color: #52606d; text-decoration: line-through; }
+button:focus-visible, .pv-x:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+/* Popover (globo) */
+.pv { position: absolute; z-index: 1000; display: none; width: min(92vw, 440px); max-width: 92vw; max-height: 80vh; overflow: auto; overflow-wrap: anywhere; background: #fff; color: var(--ink); border: 1px solid #9aa5b1; border-left-width: 6px; border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.28); padding: 10px 40px 10px 12px; font-size: 13.5px; line-height: 1.45; pointer-events: none; -webkit-overflow-scrolling: touch; }
+.pv.pinned { pointer-events: auto; }
+.pv-x { position: absolute; top: 4px; right: 4px; width: 34px; height: 34px; border: 0; background: #eef1f4; border-radius: 50%; font-size: 20px; line-height: 1; cursor: pointer; color: var(--ink); }
+.pv:not(.pinned) .pv-x { display: none; }
+/* Tabla */
+.ctl { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 4px 0 10px; }
+.ctl .grp-l { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ctl .lbl { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-right: 2px; }
+.ctl button { border-radius: 8px; padding: 7px 10px; }
+.ctl button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.ctl button:disabled { opacity: .45; cursor: default; }
+.status { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; min-height: 1em; }
+.table-wrap { width: 100%; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; }
+th { background: var(--navy); color: #fff; padding: 8px 6px; font-size: 12px; position: sticky; top: 0; z-index: 2; text-align: left; vertical-align: bottom; border-bottom: 1px solid #1b2836; }
+td { border: 1px solid #ddd; padding: 6px; font-size: 12px; line-height: 1.4; vertical-align: top; overflow-wrap: anywhere; hyphens: auto; }
 th:nth-child(1), td:nth-child(1) { width: 7%; }
 th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3), th:nth-child(4), td:nth-child(4) { width: 8.5%; }
 th:nth-child(5), td:nth-child(5) { width: 17%; }
@@ -32,51 +69,62 @@ th:nth-child(7), td:nth-child(7) { width: 13%; }
 th:nth-child(8), td:nth-child(8) { width: 10%; }
 th:nth-child(9), td:nth-child(9) { width: 13%; }
 th:nth-child(10), td:nth-child(10) { width: 6%; }
-tr:hover td { background: #fff8e1; }
-a { color:#2471a3; }
-.verif { color:#b03a2e; font-weight: bold; }
-.notas { font-size: 12px; line-height: 1.45; margin: 4px 0 8px 18px; padding: 0; }
-.notas li { margin-bottom: 4px; }
-.leyenda { font-size: 11.5px; color: #555; font-style: italic; text-align: center; border-top: 1px solid #ddd; padding-top: 6px; margin: 8px 0 0; }
-.small { font-size: 11.5px; color:#444; line-height:1.45; }
+.drow:hover td { background: #fff8e1; }
+tr.grp td { border: 0; padding: 0; background: transparent; }
+.grp button { width: 100%; text-align: left; font: inherit; font-size: 13.5px; font-weight: 700; color: #fff; background: #3d566e; border: 0; border-top: 3px solid #fff; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; cursor: pointer; min-height: 44px; }
+.grp button .chev { display: inline-block; width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid #fff; transition: transform .15s; flex: none; }
+.grp button[aria-expanded="false"] .chev { transform: rotate(-90deg); }
+.grp .gt { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.grp .gs { font-weight: 400; font-size: 12px; flex: 1 1 100%; color: #dfe7ee; }
+.grp .chips { display: flex; flex-wrap: wrap; gap: 5px; font-weight: 600; }
+.grp .mini { background: #fff; color: var(--ink); border-radius: 999px; padding: 2px 8px; font-size: 12px; border-left: 6px solid #999; }
+.grp .mini.l { border-color: var(--c-lfcdo); } .grp .mini.i { border-color: var(--c-ini); } .grp .mini.c { border-color: var(--c-cnpp); }
+tr.collapsed { display: none; }
+/* filtro por régimen */
+#tbl.reg-LFCDO .drow td:nth-child(3), #tbl.reg-LFCDO .drow td:nth-child(4), #tbl.reg-LFCDO thead th:nth-child(3), #tbl.reg-LFCDO thead th:nth-child(4),
+#tbl.reg-Iniciativa .drow td:nth-child(2), #tbl.reg-Iniciativa .drow td:nth-child(4), #tbl.reg-Iniciativa thead th:nth-child(2), #tbl.reg-Iniciativa thead th:nth-child(4),
+#tbl.reg-CNPP .drow td:nth-child(2), #tbl.reg-CNPP .drow td:nth-child(3), #tbl.reg-CNPP thead th:nth-child(2), #tbl.reg-CNPP thead th:nth-child(3) { display: none; }
+#tbl.reg-LFCDO .ln[data-reg]:not([data-reg~="LFCDO"]),
+#tbl.reg-Iniciativa .ln[data-reg]:not([data-reg~="Iniciativa"]),
+#tbl.reg-CNPP .ln[data-reg]:not([data-reg~="CNPP"]) { display: none; }
 @media (max-width: 1000px) {
+  .table-wrap { overflow: visible; }
   table, thead, tbody, tr, td { display: block; width: 100% !important; }
   thead { display: none; }
-  tr { border: 1px solid #ccd; border-radius: 8px; margin-bottom: 12px; background: #fff; overflow: hidden; }
-  td { border: none; border-bottom: 1px solid #eee; font-size: 12.5px; padding: 6px 8px; }
-  td::before { content: attr(data-label); display: block; font-weight: bold; color: #2c3e50; font-size: 11px; margin-bottom: 2px; text-transform: uppercase; letter-spacing: .02em; }
-  td:first-child { background:#2c3e50; color:#fff; } td:first-child::before { color:#cfd8e3; }
+  tr.drow { border: 1px solid #ccd; border-radius: 0 0 8px 8px; margin-bottom: 12px; background: #fff; overflow: hidden; }
+  tr.grp { margin: 0; }
+  td { border: none; border-bottom: 1px solid #eee; font-size: 14px; padding: 8px 10px; }
+  td[data-label]::before { content: attr(data-label); display: block; font-weight: bold; color: var(--navy); font-size: 11.5px; margin-bottom: 2px; text-transform: uppercase; letter-spacing: .02em; }
+  .drow td:first-child { background: var(--navy); color: #fff; } .drow td:first-child::before { color: #cfd8e3; }
+  .drow:hover td { background: inherit; } .drow:hover td:first-child { background: var(--navy); }
+  tr.grp td { border: 0; padding: 0; }
+  .grp button { border-radius: 8px 8px 0 0; }
+  tr.grp.closed button { border-radius: 8px; }
 }
+@media (max-width: 600px) {
+  body { padding: 6px; font-size: 14.5px; }
+  .box { padding: 10px; border-radius: 8px; }
+  .panel { height: clamp(380px, 108vw, 520px); }
+  .pv { font-size: 13px; }
+  .chip { font-size: 12.5px; padding: 7px 10px; }
+}
+@media print {
+  body { background: #fff; padding: 0; font-size: 11pt; }
+  .box { box-shadow: none; border: 1px solid #ccc; break-inside: auto; }
+  .ctl, .series, .status, .pv, .hint { display: none !important; }
+  tr.collapsed { display: table-row !important; }
+  tr.grp { display: none !important; }
+  .panel { height: 420px; }
+  th { position: static; background: #ddd !important; color: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  tr { break-inside: avoid; }
+  a { color: #000; }
+}
+@media print and (max-width: 1000px) { tr.collapsed { display: block !important; } }
 
-.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 10px; }
-.panel { width: 100%; height: clamp(540px, 56vw, 720px); overflow-x: auto; overflow-y: auto; scrollbar-gutter: stable; }
-.inner { width: 100%; height: 100% !important; }
-.scrollbox, .panel, .table-wrap { scrollbar-width: auto; scrollbar-color: #7f8c9b #eef1f4; }
-.panel-col { min-width: 0; display: flex; flex-direction: column; }
-.ptitle { text-align: center; margin: 4px 0 2px; font-weight: bold; color: #2c3e50; }
-.panel { flex: 1 1 auto; }
-.scrollbox { max-height: 38vh; overflow-y: auto; scrollbar-gutter: stable; }
-table { border-collapse: separate; border-spacing: 0; }
-th { border-bottom: 1px solid #1b2836; }
-body { font-size: clamp(12px, 1.1vw, 15px); }
-h3 { font-size: clamp(12px, 1.2vw, 14px); }
-.method, .umb, .small { font-size: clamp(11.5px, 1vw, 13px); }
-.hint, .cjnote { font-size: clamp(11px, 1vw, 12.5px); }
-.cjnote { text-align:center; color:#444; margin: 4px 0 8px; }
-.table-wrap { width: 100%; max-height: 75vh; overflow: auto; scrollbar-gutter: stable; border: 1px solid #e3e6ea; }
-.table-wrap::-webkit-scrollbar, .panel::-webkit-scrollbar, .scrollbox::-webkit-scrollbar { width: 12px; height: 12px; }
-.table-wrap::-webkit-scrollbar-thumb, .panel::-webkit-scrollbar-thumb, .scrollbox::-webkit-scrollbar-thumb { background: #9aa5b1; border-radius: 6px; }
-.table-wrap::-webkit-scrollbar-track, .panel::-webkit-scrollbar-track, .scrollbox::-webkit-scrollbar-track { background: #eef1f4; }
-.panels.single { grid-template-columns: minmax(0, 1fr); }
-.panels.single .panel { height: clamp(520px, 62vw, 780px); }
-.panels.single .ptitle { font-size: clamp(13px, 1.6vw, 18px); }
-.lim { color: #444; }
-.tesis { border-left: 4px solid #C0392B; background: #fdf3f2; padding: 6px 10px; margin: 8px 0; font-size: clamp(11.5px, 1.05vw, 14px); }
-th { font-size: clamp(9.5px, 0.85vw, 11.5px); }
-td { font-size: clamp(9.5px, 0.85vw, 11.5px); }
 </style>
 </head>
 <body>
+<div class="wrap">
 <h1>Comparativo Interactivo de Técnicas Especiales de Investigación<br>Restricción a Derechos Humanos</h1>
 
 <div class="box">
@@ -86,6 +134,11 @@ td { font-size: clamp(9.5px, 0.85vw, 11.5px); }
 
 <div class="box">
 <p class="hint">Pasa el cursor o toca un punto para ver el valor y las limitaciones de ese régimen que lo justifican</p>
+<div class="series" role="group" aria-label="Mostrar u ocultar regímenes en la gráfica" data-ui="1">
+<button type="button" class="chip" data-i="0" aria-pressed="true" style="color:#C0392B"><span class="sw"></span><span style="color:#1f2933">LFCDO</span></button>
+<button type="button" class="chip" data-i="1" aria-pressed="true" style="color:#E67E22"><span class="sw"></span><span style="color:#1f2933">Iniciativa</span></button>
+<button type="button" class="chip" data-i="2" aria-pressed="true" style="color:#27AE60"><span class="sw"></span><span style="color:#1f2933">CNPP (delitos comunes)</span></button>
+</div>
 <div class="panels single">
 <div class="panel-col"><h3 class="ptitle">Nivel de restricción a derechos humanos por técnica y régimen (0-100)</h3><div class="panel"><div class="inner" id="radar"></div></div></div>
 </div>
@@ -110,8 +163,21 @@ td { font-size: clamp(9.5px, 0.85vw, 11.5px); }
 
 <div class="box">
 <h2>Tabla comparativa</h2>
+<div class="ctl" data-ui="1">
+<div class="grp-l" role="group" aria-label="Agrupar la tabla"><span class="lbl">Agrupar:</span>
+<button type="button" data-mode="tecnica" aria-pressed="true">Por técnica</button>
+<button type="button" data-mode="resp" aria-pressed="false">Por respuesta de la Iniciativa</button>
+<button type="button" data-mode="none" aria-pressed="false">Sin agrupar</button></div>
+<div class="grp-l"><button type="button" id="b-exp">Expandir todo</button><button type="button" id="b-col">Contraer todo</button></div>
+<div class="grp-l" role="group" aria-label="Ver por régimen"><span class="lbl">Ver régimen:</span>
+<button type="button" data-rg="todos" aria-pressed="true">Todos</button>
+<button type="button" data-rg="LFCDO" aria-pressed="false">LFCDO</button>
+<button type="button" data-rg="Iniciativa" aria-pressed="false">Iniciativa</button>
+<button type="button" data-rg="CNPP" aria-pressed="false">CNPP</button></div>
+</div>
+<p class="status" id="tstatus" role="status" aria-live="polite" data-ui="1"></p>
 <div class="table-wrap">
-<table><thead><tr><th>Técnica</th><th>Artículo LFCDO</th><th>Artículo Iniciativa</th><th>Equivalente CNPP (delitos comunes)</th><th>Umbral y naturaleza</th><th>¿La Iniciativa permite la técnica en delitos de corrupción sin estructura ni DO?</th><th>Control judicial (LFCDO / Iniciativa / CNPP)</th><th>Restricción a derechos humanos y proporcionalidad</th><th>Nivel de restricción a DDHH (0-100)</th><th>Fuentes</th></tr></thead><tbody>
+<table id="tbl"><thead><tr><th>Técnica</th><th>Artículo LFCDO</th><th>Artículo Iniciativa</th><th>Equivalente CNPP (delitos comunes)</th><th>Umbral y naturaleza</th><th>¿La Iniciativa permite la técnica en delitos de corrupción sin estructura ni DO?</th><th>Control judicial (LFCDO / Iniciativa / CNPP)</th><th>Restricción a derechos humanos y proporcionalidad</th><th>Nivel de restricción a DDHH (0-100)</th><th>Fuentes</th></tr></thead><tbody>
 <tr><td data-label="Técnica"><b>Agente encubierto / operaciones encubiertas</b></td><td data-label="Artículo LFCDO">Art. 11 (operaciones encubiertas y nueva identidad); art. 11 Bis (reserva de identidad y clave numérica)</td><td data-label="Artículo Iniciativa">Arts. 57 fr. I, 59, 60, 61 y 67</td><td data-label="Equivalente CNPP (delitos comunes)">Art. 251 fr. IX (operaciones encubiertas)</td><td data-label="Umbral y naturaleza">LFCDO: solo en investigaciones de delincuencia organizada (art. 2). Sirve para conocer las estructuras de organización, formas de operación e identidad de los integrantes (art. 11, párr. 1). Puede darse una nueva identidad documentada al agente (art. 11, párr. 4).<br>Iniciativa: infiltración en una «estructura criminal o red de corrupción previamente identificada o sobre la que exista sospecha razonable» (art. 60). Exige sospecha fundada e idoneidad (art. 59, frs. I y II). Permite gestionar una nueva identidad (art. 67, último párr.) y prevé una excluyente de responsabilidad (art. 61). «Red de corrupción» no está definida, ni se exige número mínimo de personas ni permanencia.<br>CNPP: «operaciones encubiertas» genéricas para cualquier delito, según los protocolos del Fiscal (art. 251, fr. IX). No regula la nueva identidad ni la infiltración.</td><td data-label="¿La Iniciativa permite la técnica en delitos de corrupción sin estructura ni DO?">Parcial. Se requiere una «estructura criminal o red de corrupción» identificada o solo sospechada (art. 60). No se exigen tres o más personas ni permanencia, como en el art. 2 LFCDO, y el concepto no está definido. En la práctica, bastaría con sospechar razonablemente de una red para infiltrar en cualquiera de los 18 delitos del art. 16.</td><td data-label="Control judicial (LFCDO / Iniciativa / CNPP)">LFCDO: no hay control judicial previo. Autoriza el Titular del MPF o su delegado (art. 11, párr. 2). Solo se requiere juez si la operación implica intervenir comunicaciones (art. 16 LFCDO; art. 16 CPEUM).<br>Iniciativa: no hay control judicial previo. Autoriza la persona titular de la Fiscalía Anticorrupción o su delegado (art. 59, fr. III). Según la exposición de motivos (nota 36), si un acto afecta derechos se aplica el control previo del art. 252 CNPP.<br>CNPP: sin control judicial. Autoriza el Fiscal o su delegado (art. 251, fr. IX y penúltimo párr.).</td><td data-label="Restricción a derechos humanos y proporcionalidad">Alta. El agente se infiltra con identidad falsa y existe el riesgo de provocación. La iniciativa iguala la intensidad de la LFCDO (nueva identidad y excluyente), pero baja el umbral a una «red» indefinida y lo extiende a las fiscalías locales. El juicio de proporcionalidad lo hace solo la Fiscalía, sin un juez previo.</td><td data-label="Nivel de restricción a DDHH (0-100)"><b>LFCDO: 100</b> (techo de la técnica 100 × proporción 1.00 sin juez previo). <span class="lim">Infiltración en la organización para conocer su estructura, operación e integrantes; nueva identidad documentada y permanencia; solo en delincuencia organizada (3 o más personas, permanencia, catálogo). Autoriza el Titular del MPF o su delegado, sin juez (arts. 2, 11 y 11 Bis LFCDO).</span><br><br><b>Iniciativa: 70</b> (techo de la técnica 100 × proporción 0.70 sin juez previo). <span class="lim">Infiltración en una «estructura criminal o red de corrupción» identificada o solo sospechada, sin mínimo de personas ni permanencia; nueva identidad y excluyente; sospecha fundada e idoneidad; delitos de corrupción. Autoriza la titular de la Fiscalía Anticorrupción, sin juez (arts. 59, 60, 61 y 67).</span><br><br><b>CNPP (delitos comunes): 45</b> (techo de la técnica 100 × proporción 0.45 sin juez previo). <span class="lim">Operaciones encubiertas genéricas para cualquier delito, conforme a protocolos; no regula nueva identidad ni infiltración. Autoriza el Fiscal o su delegado, sin juez (art. 251, fr. IX, CNPP).</span></td><td data-label="Fuentes">LFCDO arts. 2, 11, 11 Bis (<a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFCDO.pdf" target="_blank" rel="noopener">fuente</a>); Iniciativa arts. 57-61, 67 (<a href="https://sil.gobernacion.gob.mx/Archivos/Documentos/2026/12/asun_5220997_20261202_1796233301.pdf" target="_blank" rel="noopener">fuente</a>); CNPP art. 251 fr. IX (<a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/CNPP.pdf" target="_blank" rel="noopener">fuente</a>)</td></tr><tr><td data-label="Técnica"><b>Usuario simulado</b></td><td data-label="Artículo LFCDO">Art. 11 Bis 1, fr. VI</td><td data-label="Artículo Iniciativa">Arts. 57 fr. II, 59 y 62</td><td data-label="Equivalente CNPP (delitos comunes)">No prevista nominalmente</td><td data-label="Umbral y naturaleza">LFCDO: técnica adicional solo para los delitos de la LFCDO (art. 11 Bis 1, párr. 1). La ley no la define y remite a protocolos del Fiscal General (último párr.).<br>Iniciativa: integrantes de la Policía de Investigación acuden a lugares identificados a pedir un trámite o servicio como cualquier ciudadano, para obtener información sobre delitos de corrupción «incluso evitarlos» (art. 62). La autorización indica lugar, duración, responsable y nombres a utilizar, y al concluir se levanta acta. Basta la sospecha fundada (art. 59), sin estructura.<br>CNPP: no tiene la figura.</td><td data-label="¿La Iniciativa permite la técnica en delitos de corrupción sin estructura ni DO?">Sí. Sirve para cualquiera de los 18 delitos del art. 16 con sospecha fundada (arts. 57 y 59). No requiere estructura ni red. Es el caso típico del cohecho individual en ventanilla.</td><td data-label="Control judicial (LFCDO / Iniciativa / CNPP)">LFCDO: no hay control judicial. Se usa conforme a los protocolos del Fiscal General (art. 11 Bis 1, último párr.).<br>Iniciativa: no hay control judicial. Autoriza la persona titular de la Fiscalía Anticorrupción o su delegado (art. 59, fr. III).<br>CNPP: no aplica.</td><td data-label="Restricción a derechos humanos y proporcionalidad">Media. Es un engaño puntual con nombre ficticio, sin infiltración permanente. El riesgo es la inducción: la iniciativa excluye como prueba la incitación solo en la entrega vigilada (art. 64, último párr.), no en el usuario simulado.</td><td data-label="Nivel de restricción a DDHH (0-100)"><b>LFCDO: 25</b> (techo de la técnica 25 × proporción 1.00 sin juez previo). <span class="lim">Técnica adicional solo para delitos de delincuencia organizada, sin definición legal; protocolos del Fiscal (art. 11 Bis 1, fr. VI y último párr.).</span><br><br><b>Iniciativa: 20</b> (techo de la técnica 25 × proporción 0.80 sin juez previo). <span class="lim">Policía que actúa como cualquier ciudadano en un trámite; sospecha fundada e idoneidad; cualquiera de los 18 delitos de corrupción. Autoriza la Fiscalía Anticorrupción, sin juez (arts. 59 y 62).</span><br><br><b>CNPP (delitos comunes):</b> no previsto. <span class="lim">No previsto.</span></td><td data-label="Fuentes">LFCDO art. 11 Bis 1 fr. VI (<a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFCDO.pdf" target="_blank" rel="noopener">fuente</a>); Iniciativa arts. 57, 59, 62, 64 (<a href="https://sil.gobernacion.gob.mx/Archivos/Documentos/2026/12/asun_5220997_20261202_1796233301.pdf" target="_blank" rel="noopener">fuente</a>)</td></tr><tr><td data-label="Técnica"><b>Vigilancia electrónica</b></td><td data-label="Artículo LFCDO">Art. 11 Bis 1, fr. III (y arts. 16 a 28 para la intervención de comunicaciones)</td><td data-label="Artículo Iniciativa">Arts. 57 fr. V y 66</td><td data-label="Equivalente CNPP (delitos comunes)">Arts. 252 fr. III y 291-302 (intervención de comunicaciones); art. 303 (localización y datos conservados)</td><td data-label="Umbral y naturaleza">LFCDO: técnica adicional para los delitos de la LFCDO, sin definición legal (art. 11 Bis 1, fr. III).<br>Iniciativa: comprende la intervención de comunicaciones, el monitoreo de datos electrónicos y el rastreo de correos, llamadas, mensajes y cualquier medio digital. También permite crear perfiles ficticios en redes sociales, foros o mensajería para interactuar con sospechosos (art. 66, párrs. 1-3). Procede para «algún delito por hechos de corrupción», sin estructura.<br>CNPP: intervención de comunicaciones y localización geográfica para cualquier delito, con los límites del art. 16 CPEUM. No existe una «vigilancia electrónica» autónoma.</td><td data-label="¿La Iniciativa permite la técnica en delitos de corrupción sin estructura ni DO?">Sí. Para cualquiera de los 18 delitos del art. 16 (art. 66, párr. 1), sin estructura, sujeta a autorización judicial previa.</td><td data-label="Control judicial (LFCDO / Iniciativa / CNPP)">LFCDO: requiere autorización judicial previa solo cuando se afectan comunicaciones privadas (art. 11 Bis 1, penúltimo párr.; arts. 16-17: resolución en 6 horas, máximo 6 meses).<br>Iniciativa: autorización judicial previa siempre (art. 66, párr. 4), resuelta en 24 horas (remite al art. 65). El art. 66 habla de «juez competente», pero el art. 16, párr. 13, CPEUM reserva la intervención de comunicaciones «exclusivamente» a la autoridad judicial federal. El art. 65 sí lo prevé, pero el 66 no lo repite.<br>CNPP: juez federal de control para la intervención (art. 291); juez de control para la localización (art. 303).</td><td data-label="Restricción a derechos humanos y proporcionalidad">Alta. Afecta la inviolabilidad de las comunicaciones y la privacidad (art. 16, párrs. 12-13, CPEUM). La iniciativa da control judicial más amplio que la LFCDO, pero extiende a delitos sin estructura una vigilancia más extensa (monitoreo de datos y perfiles ficticios) que la intervención clásica del CNPP. El perfil ficticio es, materialmente, una operación encubierta digital.</td><td data-label="Nivel de restricción a DDHH (0-100)"><b>LFCDO: 85</b> (techo de la técnica 85 × proporción 1.00 (J*) juez solo en ciertos supuestos). <span class="lim">Vigilancia electrónica para delitos de delincuencia organizada, sin definición legal; juez previo solo si se afectan comunicaciones privadas (art. 11 Bis 1, fr. III y penúltimo párr.; arts. 16-17).</span><br><br><b>Iniciativa: 68</b> (techo de la técnica 85 × proporción 0.80 (J) juez previo). <span class="lim">Intervención, monitoreo de datos y perfiles ficticios en redes; cualquiera de los 18 delitos de corrupción, sin exigir estructura; juez previo siempre, en 24 h (art. 66).</span><br><br><b>CNPP (delitos comunes): 59</b> (techo de la técnica 85 × proporción 0.70 (J) juez previo). <span class="lim">Intervención de comunicaciones privadas y localización para cualquier delito, con juez federal (arts. 252, fr. III, 291 y 303 CNPP).</span></td><td data-label="Fuentes">CPEUM art. 16 párrs. 12-14 (<a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf" target="_blank" rel="noopener">fuente</a>); LFCDO arts. 11 Bis 1, 16-17 (<a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFCDO.pdf" target="_blank" rel="noopener">fuente</a>); Iniciativa arts. 65-66 (<a href="https://sil.gobernacion.gob.mx/Archivos/Documentos/2026/12/asun_5220997_20261202_1796233301.pdf" target="_blank" rel="noopener">fuente</a>); CNPP arts. 252, 291-303 (<a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/CNPP.pdf" target="_blank" rel="noopener">fuente</a>)</td></tr><tr><td data-label="Técnica"><b>Seguimiento de personas</b></td><td data-label="Artículo LFCDO">Art. 11 Bis 1, fr. IV</td><td data-label="Artículo Iniciativa">Arts. 57 fr. VI y 65</td><td data-label="Equivalente CNPP (delitos comunes)">Sin figura autónoma. Su equivalente tecnológico es la localización geográfica en tiempo real (art. 303)</td><td data-label="Umbral y naturaleza">LFCDO: técnica adicional para los delitos de la LFCDO, sin definición ni plazos en la ley (art. 11 Bis 1, fr. IV).<br>Iniciativa: seguimiento físico o electrónico de personas que «se sospeche están involucradas en actos de corrupción». Incluye el monitoreo de desplazamientos, comunicaciones y actividades, debe ser proporcional a la gravedad y no puede extenderse más de lo necesario (art. 65). No exige estructura.<br>CNPP: localización geográfica de equipos móviles para cualquier delito, con control judicial (art. 303).</td><td data-label="¿La Iniciativa permite la técnica en delitos de corrupción sin estructura ni DO?">Sí. Basta la sospecha de actos de corrupción (art. 65, párr. 1), sin estructura.</td><td data-label="Control judicial (LFCDO / Iniciativa / CNPP)">LFCDO: el art. 11 Bis 1 no exige control judicial para la fr. IV. Su penúltimo párrafo solo lo exige para las frs. I y III cuando afectan comunicaciones. La geolocalización se rige por el art. 303 CNPP.<br>Iniciativa: autorización judicial previa para «cualquier seguimiento, ya sea físico o electrónico», resuelta en 24 horas (art. 65, párr. 2). Si implica intervenir comunicaciones, la otorga solo el juez federal (párr. 3).<br>CNPP: autorización del juez de control (art. 303). En casos excepcionales (peligro para la vida, riesgo para el objeto del delito, secuestro, extorsión o delincuencia organizada), el MP la ordena y la ratifica el juez en 48 horas.</td><td data-label="Restricción a derechos humanos y proporcionalidad">Alta. Afecta la privacidad y la libertad de tránsito. La SCJN invalidó el art. 303, párr. 1, original del CNPP porque permitía geolocalizar «en la investigación de cualquier delito y en cualquier supuesto» (AI 10/2014 y acumulada, 22-mar-2018). Antes había validado la geolocalización ligada a delitos graves enumerados (AI 32/2012, 16-ene-2014). La iniciativa compensa con control judicial previo, pero abre el seguimiento a todo el catálogo de corrupción.</td><td data-label="Nivel de restricción a DDHH (0-100)"><b>LFCDO: 45</b> (techo de la técnica 45 × proporción 1.00 sin juez previo). <span class="lim">Técnica adicional para delitos de delincuencia organizada, sin definición ni plazos; el art. 11 Bis 1 no exige juez para la fr. IV.</span><br><br><b>Iniciativa: 36</b> (techo de la técnica 45 × proporción 0.80 (J) juez previo). <span class="lim">Seguimiento físico o electrónico que incluye desplazamientos, comunicaciones y actividades; cualquiera de los 18 delitos de corrupción; la iniciativa exige juez previo, en 24 h (art. 65).</span><br><br><b>CNPP (delitos comunes): 31</b> (techo de la técnica 45 × proporción 0.70 (J) juez previo). <span class="lim">Localización geográfica en tiempo real con juez de control; en urgencia, el MP la ordena y el juez la ratifica en 48 h (art. 303 CNPP).</span></td><td data-label="Fuentes">LFCDO art. 11 Bis 1 (<a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFCDO.pdf" target="_blank" rel="noopener">fuente</a>); Iniciativa art. 65 (<a href="https://sil.gobernacion.gob.mx/Archivos/Documentos/2026/12/asun_5220997_20261202_1796233301.pdf" target="_blank" rel="noopener">fuente</a>); CNPP art. 303 (<a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/CNPP.pdf" target="_blank" rel="noopener">fuente</a>); SCJN AI 32/2012 (<a href="https://www2.scjn.gob.mx/juridica/engroses/3/2012/19/2_139112_2032_firmado.pdf" target="_blank" rel="noopener">fuente</a>); AI 10/2014 y 11/2014 (<a href="https://www2.scjn.gob.mx/juridica/engroses/3/2014/19/3_164207_3886_firmado.pdf" target="_blank" rel="noopener">fuente</a>)</td></tr><tr><td data-label="Técnica"><b>Entrega vigilada</b></td><td data-label="Artículo LFCDO">No está en el art. 11 ni en el art. 11 Bis 1. Aplica por remisión del art. 11 Bis 1, párr. 1, a las técnicas del CNPP (art. 251, fr. IX)</td><td data-label="Artículo Iniciativa">Arts. 57 fr. IV, 59 y 64</td><td data-label="Equivalente CNPP (delitos comunes)">Art. 251, fr. IX</td><td data-label="Umbral y naturaleza">LFCDO: no la regula expresamente. La usa como técnica del CNPP (art. 11 Bis 1, párr. 1).<br>Iniciativa: transporte o traslado controlado de instrumentos, efectos o productos del delito, nacional o internacional, bajo supervisión de la Policía de la Fiscalía Anticorrupción (art. 64). Requiere sospecha fundada e idoneidad (art. 59). No se admite como prueba lo obtenido cuando la autoridad incita a quien no tenía el propósito de delinquir (art. 64, último párr.).<br>CNPP: disponible para cualquier delito (art. 251, fr. IX).</td><td data-label="¿La Iniciativa permite la técnica en delitos de corrupción sin estructura ni DO?">Sí. Cualquier delito del art. 16 con sospecha fundada. Aunque su finalidad incluye «identificar estructuras criminales y redes», no se exige que existan.</td><td data-label="Control judicial (LFCDO / Iniciativa / CNPP)">LFCDO/CNPP: sin control judicial. Autoriza el Fiscal o su delegado (art. 251, fr. IX y penúltimo párr.).<br>Iniciativa: sin control judicial. Se informa al superior jerárquico y se deja constancia (art. 59, fr. III). El uso de recursos materiales lo autoriza el mando policial (art. 64, párr. 2).</td><td data-label="Restricción a derechos humanos y proporcionalidad">Media. Implica circulación controlada de bienes del delito. En este punto la iniciativa no crea un régimen de excepción, porque la técnica ya existe en el CNPP para cualquier delito. Incluso agrega una garantía, la exclusión de la prueba provocada.</td><td data-label="Nivel de restricción a DDHH (0-100)"><b>LFCDO: 18</b> (techo de la técnica 18 × proporción 1.00 sin juez previo). <span class="lim">No la regula expresamente; aplica la entrega vigilada del CNPP por remisión, en delitos de delincuencia organizada (art. 11 Bis 1, párr. 1).</span><br><br><b>Iniciativa: 14</b> (techo de la técnica 18 × proporción 0.80 sin juez previo). <span class="lim">Traslado controlado de bienes del delito bajo supervisión policial; sospecha fundada; excluye la prueba provocada; aviso al superior, sin juez (arts. 59, fr. III, y 64).</span><br><br><b>CNPP (delitos comunes): 13</b> (techo de la técnica 18 × proporción 0.70 sin juez previo). <span class="lim">Circulación controlada de bienes del delito para cualquier delito; autoriza el Fiscal o su delegado, sin juez (art. 251, fr. IX).</span></td><td data-label="Fuentes">LFCDO art. 11 Bis 1 párr. 1 (<a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFCDO.pdf" target="_blank" rel="noopener">fuente</a>); Iniciativa arts. 59, 64 (<a href="https://sil.gobernacion.gob.mx/Archivos/Documentos/2026/12/asun_5220997_20261202_1796233301.pdf" target="_blank" rel="noopener">fuente</a>); CNPP art. 251 fr. IX (<a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/CNPP.pdf" target="_blank" rel="noopener">fuente</a>)</td></tr><tr><td data-label="Técnica"><b>Informante</b></td><td data-label="Artículo LFCDO">Art. 11 Bis 1, fr. V («colaboración de informantes»)</td><td data-label="Artículo Iniciativa">Arts. 57 fr. III y 63 (con medidas de protección y figuras premiales, arts. 69 a 79)</td><td data-label="Equivalente CNPP (delitos comunes)">No existe la figura. El art. 251, fr. XI, se refiere a las «recompensas», no a informantes; el testigo se entrevista conforme al art. 251, fr. X</td><td data-label="Umbral y naturaleza">LFCDO: colaboración de informantes en delitos de la LFCDO, sin regulación de detalle (art. 11 Bis 1, fr. V).<br>Iniciativa: persona que, por su «pertenencia o cercanía» a una estructura criminal o red de corrupción, suministra información útil (art. 63). Puede recibir protección y figuras premiales (arts. 63, párr. 2, y 69-72).<br>CNPP: no lo regula. Solo prevé recompensas conforme a acuerdos del Fiscal (art. 251, fr. XI) y la entrevista de testigos (fr. X).</td><td data-label="¿La Iniciativa permite la técnica en delitos de corrupción sin estructura ni DO?">Parcial. La figura se define por su cercanía a una «estructura criminal o red de corrupción» (art. 63), que no tiene definición legal. El art. 59 no le fija requisitos de autorización.</td><td data-label="Control judicial (LFCDO / Iniciativa / CNPP)">LFCDO: sin control judicial.<br>Iniciativa: sin control judicial. La ley no prevé autorización específica.<br>CNPP: no aplica (las recompensas no tienen control judicial, art. 251, fr. XI).</td><td data-label="Restricción a derechos humanos y proporcionalidad">Baja en sí misma, porque no implica una injerencia directa del Estado. El riesgo está en la fiabilidad de la información y en los incentivos económicos (arts. 69-70 de la iniciativa).</td><td data-label="Nivel de restricción a DDHH (0-100)"><b>LFCDO: 10</b> (techo de la técnica 10 × proporción 1.00 sin juez previo). <span class="lim">Colaboración de informantes en delitos de delincuencia organizada; sin injerencia directa del Estado ni control judicial (art. 11 Bis 1, fr. V).</span><br><br><b>Iniciativa: 7</b> (techo de la técnica 10 × proporción 0.70 sin juez previo). <span class="lim">Persona cercana a una estructura o red que suministra información; sin injerencia directa del Estado ni control judicial (art. 63).</span><br><br><b>CNPP (delitos comunes):</b> no previsto. <span class="lim">No previsto.</span></td><td data-label="Fuentes">LFCDO art. 11 Bis 1 fr. V (<a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFCDO.pdf" target="_blank" rel="noopener">fuente</a>); Iniciativa arts. 63, 69-72 (<a href="https://sil.gobernacion.gob.mx/Archivos/Documentos/2026/12/asun_5220997_20261202_1796233301.pdf" target="_blank" rel="noopener">fuente</a>); CNPP art. 251 frs. X-XI (<a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/CNPP.pdf" target="_blank" rel="noopener">fuente</a>)</td></tr><tr><td data-label="Técnica"><b>Cuentas bancarias / financieras controladas</b></td><td data-label="Artículo LFCDO">Art. 11 Bis 1, fr. II («utilización de cuentas bancarias, financieras o de naturaleza equivalente»); requerimientos financieros por conducto de la CNBV, CNSAR y CNSF (art. 9)</td><td data-label="Artículo Iniciativa">No contemplada en el art. 57. Figuras afines: art. 51 (requerimientos por conducto de la CNBV, CONSAR y CNSF), art. 55 (auditoría fiscal autorizada por el juez de control en 24 h) y art. 85 (aseguramiento de cuentas con autorización judicial previa en 24 h)</td><td data-label="Equivalente CNPP (delitos comunes)">No existe como técnica</td><td data-label="Umbral y naturaleza">LFCDO: solo para delitos de la LFCDO. Permite que la autoridad utilice u opere cuentas para seguir el flujo de recursos, según los protocolos del Fiscal General.<br>Iniciativa: no la prevé. Para cualquiera de los 18 delitos, permite pedir información financiera por conducto de las comisiones supervisoras (art. 51), solicitar al juez una auditoría fiscal de la SHCP (art. 55) y asegurar cuentas con autorización judicial (art. 85).<br>CNPP: no la prevé.</td><td data-label="¿La Iniciativa permite la técnica en delitos de corrupción sin estructura ni DO?">No aplica. La técnica no existe en la iniciativa. Las figuras afines (arts. 51, 55 y 85) sí se aplican a todos los delitos del art. 16 sin estructura, y dos de ellas tienen control judicial previo.</td><td data-label="Control judicial (LFCDO / Iniciativa / CNPP)">LFCDO: el art. 11 Bis 1 no exige autorización judicial para la fr. II. Hay que analizar si el art. 252, párr. 1, CNPP la exige por afectar derechos de terceros.<br>Iniciativa: no aplica a la técnica. La auditoría fiscal (art. 55) y el aseguramiento (art. 85) requieren autorización judicial previa. El requerimiento por conducto de la CNBV (art. 51) no la requiere, igual que el art. 9 LFCDO.<br>CNPP: no aplica.</td><td data-label="Restricción a derechos humanos y proporcionalidad">Alta en la LFCDO, por la injerencia en la privacidad financiera y el patrimonio. En la iniciativa la técnica no existe. Las figuras afines son más garantistas que la LFCDO, cuyo art. 10 permite auditorías de la SHCP sin juez.</td><td data-label="Nivel de restricción a DDHH (0-100)"><b>LFCDO: 35</b> (techo de la técnica 35 × proporción 1.00 sin juez previo). <span class="lim">Utilización de cuentas bancarias o financieras en delitos de delincuencia organizada; el art. 11 Bis 1 no exige juez para la fr. II.</span><br><br><b>Iniciativa:</b> no previsto. <span class="lim">No prevista.</span><br><br><b>CNPP (delitos comunes):</b> no previsto. <span class="lim">No previsto.</span></td><td data-label="Fuentes">LFCDO arts. 9, 10, 11 Bis 1 fr. II (<a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFCDO.pdf" target="_blank" rel="noopener">fuente</a>); Iniciativa arts. 51, 55, 85 (<a href="https://sil.gobernacion.gob.mx/Archivos/Documentos/2026/12/asun_5220997_20261202_1796233301.pdf" target="_blank" rel="noopener">fuente</a>); CNPP art. 252 (<a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/CNPP.pdf" target="_blank" rel="noopener">fuente</a>)</td></tr><tr><td data-label="Técnica"><b>Recabar información en lugares públicos</b></td><td data-label="Artículo LFCDO">Art. 11 Bis 1, fr. I</td><td data-label="Artículo Iniciativa">No contemplada en el art. 57 (el art. 56 regula el análisis delictivo y de contexto, que no es una técnica de campo)</td><td data-label="Equivalente CNPP (delitos comunes)">No existe como técnica autónoma</td><td data-label="Umbral y naturaleza">LFCDO: recabar información en lugares públicos con «medios e instrumentos y cualquier herramienta» necesaria para generar inteligencia, solo en delitos de la LFCDO (art. 11 Bis 1, fr. I).<br>Iniciativa: no la prevé.<br>CNPP: no la prevé como técnica. Las inspecciones de lugar del art. 251, frs. I y II, son otra cosa.</td><td data-label="¿La Iniciativa permite la técnica en delitos de corrupción sin estructura ni DO?">No aplica. No contemplada.</td><td data-label="Control judicial (LFCDO / Iniciativa / CNPP)">LFCDO: requiere autorización judicial previa solo si se afectan comunicaciones privadas (art. 11 Bis 1, penúltimo párr.).<br>Iniciativa y CNPP: no aplica.</td><td data-label="Restricción a derechos humanos y proporcionalidad">Media. Es vigilancia en espacios públicos con tecnología («cualquier herramienta»), con riesgo de vigilancia masiva y afectación a los datos personales (art. 16, párr. 2, CPEUM).</td><td data-label="Nivel de restricción a DDHH (0-100)"><b>LFCDO: 55</b> (techo de la técnica 55 × proporción 1.00 (J*) juez solo en ciertos supuestos). <span class="lim">Medios para generar inteligencia en lugares públicos, en delitos de delincuencia organizada; juez previo si se afectan comunicaciones privadas (art. 11 Bis 1, fr. I y penúltimo párr.).</span><br><br><b>Iniciativa:</b> no previsto. <span class="lim">No prevista.</span><br><br><b>CNPP (delitos comunes):</b> no previsto. <span class="lim">No previsto.</span></td><td data-label="Fuentes">LFCDO art. 11 Bis 1 fr. I (<a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFCDO.pdf" target="_blank" rel="noopener">fuente</a>); Iniciativa arts. 56-57 (<a href="https://sil.gobernacion.gob.mx/Archivos/Documentos/2026/12/asun_5220997_20261202_1796233301.pdf" target="_blank" rel="noopener">fuente</a>)</td></tr><tr><td data-label="Técnica"><b>Cateo conjunto con la orden de aprehensión y reserva de identidad de los agentes</b></td><td data-label="Artículo LFCDO">Art. 11 Ter (cateo acompañado a la orden de aprehensión) y art. 11 Bis (reserva de identidad de los agentes que participen en cateos)</td><td data-label="Artículo Iniciativa">No contemplada. Se aplica el cateo ordinario del CNPP por supletoriedad (art. 4)</td><td data-label="Equivalente CNPP (delitos comunes)">Arts. 252 fr. II y 282-290 (cateo ordinario)</td><td data-label="Umbral y naturaleza">LFCDO: cuando el juez emite una orden de aprehensión, debe acompañarla de una orden de cateo, si procede y si el MPF la pidió, con los domicilios del imputado y los lugares relacionados (art. 11 Ter). El art. 11 Bis permite reservar la identidad de los agentes que participen en aprehensiones, flagrancias, casos urgentes y cateos (clave numérica). El original hablaba de «sigilo», pero la ley no prevé un sigilo del cateo: lo reservado es la identidad de los agentes.<br>Iniciativa: no prevé reglas especiales.<br>CNPP: cateo ordinario con orden judicial (arts. 282-288), vigente para cualquier delito.</td><td data-label="¿La Iniciativa permite la técnica en delitos de corrupción sin estructura ni DO?">No aplica como técnica especial. En delitos de corrupción regiría el cateo ordinario del CNPP, igual que en los delitos comunes.</td><td data-label="Control judicial (LFCDO / Iniciativa / CNPP)">LFCDO: sí, control judicial previo (art. 11 Ter; art. 16, párr. 11, CPEUM). La reserva de identidad la autoriza el titular de la unidad especializada (art. 11 Bis).<br>Iniciativa/CNPP: sí, orden judicial previa, resuelta en 6 horas (arts. 252, fr. II, y 283 CNPP).</td><td data-label="Restricción a derechos humanos y proporcionalidad">Media-alta. Afecta la inviolabilidad del domicilio. La LFCDO concentra en una sola resolución la aprehensión y el cateo, y reserva la identidad de los agentes, lo que dificulta la defensa. En la iniciativa no hay diferencia con los delitos comunes.</td><td data-label="Nivel de restricción a DDHH (0-100)"><b>LFCDO: 80</b> (techo de la técnica 80 × proporción 1.00 (J) juez previo). <span class="lim">Cateo acompañado a la orden de aprehensión y reserva de identidad de los agentes, en delitos de delincuencia organizada; juez (arts. 11 Ter y 11 Bis).</span><br><br><b>Iniciativa: 68</b> (techo de la técnica 80 × proporción 0.85 (J) juez previo). <span class="lim">Cateo ordinario del CNPP por supletoriedad, para delitos de corrupción; juez (art. 4 de la iniciativa; art. 16, párr. 11, CPEUM).</span><br><br><b>CNPP (delitos comunes): 64</b> (techo de la técnica 80 × proporción 0.80 (J) juez previo). <span class="lim">Orden judicial de cateo para cualquier delito (arts. 252, fr. II, y 282-283 CNPP; art. 16, párr. 11, CPEUM).</span></td><td data-label="Fuentes">CPEUM art. 16 párr. 11 (<a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf" target="_blank" rel="noopener">fuente</a>); LFCDO arts. 11 Bis, 11 Ter (<a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFCDO.pdf" target="_blank" rel="noopener">fuente</a>); CNPP arts. 252, 282-290 (<a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/CNPP.pdf" target="_blank" rel="noopener">fuente</a>); Iniciativa art. 4 (<a href="https://sil.gobernacion.gob.mx/Archivos/Documentos/2026/12/asun_5220997_20261202_1796233301.pdf" target="_blank" rel="noopener">fuente</a>)</td></tr>
 </tbody></table>
 </div>
@@ -139,28 +205,236 @@ td { font-size: clamp(9.5px, 0.85vw, 11.5px); }
 
 </div>
 
-<script charset="utf-8" src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</div>
+<div class="pv" id="pv" role="dialog" aria-label="Detalle del punto" data-ui="1"><button type="button" class="pv-x" id="pv-x" aria-label="Cerrar">&times;</button><div id="pv-body"></div></div>
 <script charset="utf-8" src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <script>
+/* UI interactiva (presentación únicamente): globo del radar, series, tabla agrupable. */
 (function(){
   var ti = [{"type": "scatterpolar", "fill": "toself", "name": "LFCDO", "r": [100, 25, 85, 45, 18, 10, 35, 55, 80, 100], "theta": ["Agente<br>Encubierto", "Usuario<br>Simulado", "Vigilancia<br>Electrónica (J)", "Seguimiento<br>de Personas (J)", "Entrega<br>Vigilada", "Informante", "Cuentas<br>Controladas", "Info. en lugares<br>públicos (J*)", "Cateo con<br>aprehensión (J)", "Agente<br>Encubierto"], "text": ["<b>Agente encubierto / operaciones encubiertas</b><br><b>LFCDO</b><br>Nivel de restricción a DDHH: <b>100</b>/100<br>Techo de la técnica: 100 · Proporción de alcance y umbral de este régimen: 1.00 → 100 × 1.00 = 100<br>Control judicial en este régimen: sin juez previo<br><b>Limitaciones:</b> Infiltración en la organización para conocer su<br>estructura, operación e integrantes; nueva identidad<br>documentada y permanencia; solo en delincuencia organizada<br>(3 o más personas, permanencia, catálogo). Autoriza el<br>Titular del MPF o su delegado, sin juez (arts. 2, 11 y 11<br>Bis LFCDO).", "<b>Usuario simulado</b><br><b>LFCDO</b><br>Nivel de restricción a DDHH: <b>25</b>/100<br>Techo de la técnica: 25 · Proporción de alcance y umbral de este régimen: 1.00 → 25 × 1.00 = 25<br>Control judicial en este régimen: sin juez previo<br><b>Limitaciones:</b> Técnica adicional solo para delitos de delincuencia<br>organizada, sin definición legal; protocolos del Fiscal<br>(art. 11 Bis 1, fr. VI y último párr.).", "<b>Vigilancia electrónica</b><br><b>LFCDO</b><br>Nivel de restricción a DDHH: <b>85</b>/100<br>Techo de la técnica: 85 · Proporción de alcance y umbral de este régimen: 1.00 → 85 × 1.00 = 85<br>Control judicial en este régimen: (J*) juez solo en ciertos supuestos<br><b>Limitaciones:</b> Vigilancia electrónica para delitos de delincuencia<br>organizada, sin definición legal; juez previo solo si se<br>afectan comunicaciones privadas (art. 11 Bis 1, fr. III y<br>penúltimo párr.; arts. 16-17).", "<b>Seguimiento de personas</b><br><b>LFCDO</b><br>Nivel de restricción a DDHH: <b>45</b>/100<br>Techo de la técnica: 45 · Proporción de alcance y umbral de este régimen: 1.00 → 45 × 1.00 = 45<br>Control judicial en este régimen: sin juez previo<br><b>Limitaciones:</b> Técnica adicional para delitos de delincuencia organizada,<br>sin definición ni plazos; el art. 11 Bis 1 no exige juez<br>para la fr. IV.", "<b>Entrega vigilada</b><br><b>LFCDO</b><br>Nivel de restricción a DDHH: <b>18</b>/100<br>Techo de la técnica: 18 · Proporción de alcance y umbral de este régimen: 1.00 → 18 × 1.00 = 18<br>Control judicial en este régimen: sin juez previo<br><b>Limitaciones:</b> No la regula expresamente; aplica la entrega vigilada del<br>CNPP por remisión, en delitos de delincuencia organizada<br>(art. 11 Bis 1, párr. 1).", "<b>Informante</b><br><b>LFCDO</b><br>Nivel de restricción a DDHH: <b>10</b>/100<br>Techo de la técnica: 10 · Proporción de alcance y umbral de este régimen: 1.00 → 10 × 1.00 = 10<br>Control judicial en este régimen: sin juez previo<br><b>Limitaciones:</b> Colaboración de informantes en delitos de delincuencia<br>organizada; sin injerencia directa del Estado ni control<br>judicial (art. 11 Bis 1, fr. V).", "<b>Cuentas bancarias / financieras controladas</b><br><b>LFCDO</b><br>Nivel de restricción a DDHH: <b>35</b>/100<br>Techo de la técnica: 35 · Proporción de alcance y umbral de este régimen: 1.00 → 35 × 1.00 = 35<br>Control judicial en este régimen: sin juez previo<br><b>Limitaciones:</b> Utilización de cuentas bancarias o financieras en delitos<br>de delincuencia organizada; el art. 11 Bis 1 no exige juez<br>para la fr. II.", "<b>Recabar información en lugares públicos</b><br><b>LFCDO</b><br>Nivel de restricción a DDHH: <b>55</b>/100<br>Techo de la técnica: 55 · Proporción de alcance y umbral de este régimen: 1.00 → 55 × 1.00 = 55<br>Control judicial en este régimen: (J*) juez solo en ciertos supuestos<br><b>Limitaciones:</b> Medios para generar inteligencia en lugares públicos, en<br>delitos de delincuencia organizada; juez previo si se<br>afectan comunicaciones privadas (art. 11 Bis 1, fr. I y<br>penúltimo párr.).", "<b>Cateo conjunto con la orden de aprehensión y reserva de identidad de los agentes</b><br><b>LFCDO</b><br>Nivel de restricción a DDHH: <b>80</b>/100<br>Techo de la técnica: 80 · Proporción de alcance y umbral de este régimen: 1.00 → 80 × 1.00 = 80<br>Control judicial en este régimen: (J) juez previo<br><b>Limitaciones:</b> Cateo acompañado a la orden de aprehensión y reserva de<br>identidad de los agentes, en delitos de delincuencia<br>organizada; juez (arts. 11 Ter y 11 Bis).", "<b>Agente encubierto / operaciones encubiertas</b><br><b>LFCDO</b><br>Nivel de restricción a DDHH: <b>100</b>/100<br>Techo de la técnica: 100 · Proporción de alcance y umbral de este régimen: 1.00 → 100 × 1.00 = 100<br>Control judicial en este régimen: sin juez previo<br><b>Limitaciones:</b> Infiltración en la organización para conocer su<br>estructura, operación e integrantes; nueva identidad<br>documentada y permanencia; solo en delincuencia organizada<br>(3 o más personas, permanencia, catálogo). Autoriza el<br>Titular del MPF o su delegado, sin juez (arts. 2, 11 y 11<br>Bis LFCDO)."], "hovertemplate": "%{text}<extra></extra>", "line": {"color": "#C0392B"}, "opacity": 0.85}, {"type": "scatterpolar", "fill": "toself", "name": "Iniciativa", "r": [70, 20, 68, 36, 14, 7, 0, 0, 68, 70], "theta": ["Agente<br>Encubierto", "Usuario<br>Simulado", "Vigilancia<br>Electrónica (J)", "Seguimiento<br>de Personas (J)", "Entrega<br>Vigilada", "Informante", "Cuentas<br>Controladas", "Info. en lugares<br>públicos (J*)", "Cateo con<br>aprehensión (J)", "Agente<br>Encubierto"], "text": ["<b>Agente encubierto / operaciones encubiertas</b><br><b>Iniciativa</b><br>Nivel de restricción a DDHH: <b>70</b>/100<br>Techo de la técnica: 100 · Proporción de alcance y umbral de este régimen: 0.70 → 100 × 0.70 = 70<br>Control judicial en este régimen: sin juez previo<br><b>Limitaciones:</b> Infiltración en una «estructura criminal o red de<br>corrupción» identificada o solo sospechada, sin mínimo de<br>personas ni permanencia; nueva identidad y excluyente;<br>sospecha fundada e idoneidad; delitos de corrupción.<br>Autoriza la titular de la Fiscalía Anticorrupción, sin<br>juez (arts. 59, 60, 61 y 67).", "<b>Usuario simulado</b><br><b>Iniciativa</b><br>Nivel de restricción a DDHH: <b>20</b>/100<br>Techo de la técnica: 25 · Proporción de alcance y umbral de este régimen: 0.80 → 25 × 0.80 = 20<br>Control judicial en este régimen: sin juez previo<br><b>Limitaciones:</b> Policía que actúa como cualquier ciudadano en un trámite;<br>sospecha fundada e idoneidad; cualquiera de los 18 delitos<br>de corrupción. Autoriza la Fiscalía Anticorrupción, sin<br>juez (arts. 59 y 62).", "<b>Vigilancia electrónica</b><br><b>Iniciativa</b><br>Nivel de restricción a DDHH: <b>68</b>/100<br>Techo de la técnica: 85 · Proporción de alcance y umbral de este régimen: 0.80 → 85 × 0.80 = 68<br>Control judicial en este régimen: (J) juez previo<br><b>Limitaciones:</b> Intervención, monitoreo de datos y perfiles ficticios en<br>redes; cualquiera de los 18 delitos de corrupción, sin<br>exigir estructura; juez previo siempre, en 24 h (art. 66).", "<b>Seguimiento de personas</b><br><b>Iniciativa</b><br>Nivel de restricción a DDHH: <b>36</b>/100<br>Techo de la técnica: 45 · Proporción de alcance y umbral de este régimen: 0.80 → 45 × 0.80 = 36<br>Control judicial en este régimen: (J) juez previo<br><b>Limitaciones:</b> Seguimiento físico o electrónico que incluye<br>desplazamientos, comunicaciones y actividades; cualquiera<br>de los 18 delitos de corrupción; la iniciativa exige juez<br>previo, en 24 h (art. 65).", "<b>Entrega vigilada</b><br><b>Iniciativa</b><br>Nivel de restricción a DDHH: <b>14</b>/100<br>Techo de la técnica: 18 · Proporción de alcance y umbral de este régimen: 0.80 → 18 × 0.80 = 14<br>Control judicial en este régimen: sin juez previo<br><b>Limitaciones:</b> Traslado controlado de bienes del delito bajo supervisión<br>policial; sospecha fundada; excluye la prueba provocada;<br>aviso al superior, sin juez (arts. 59, fr. III, y 64).", "<b>Informante</b><br><b>Iniciativa</b><br>Nivel de restricción a DDHH: <b>7</b>/100<br>Techo de la técnica: 10 · Proporción de alcance y umbral de este régimen: 0.70 → 10 × 0.70 = 7<br>Control judicial en este régimen: sin juez previo<br><b>Limitaciones:</b> Persona cercana a una estructura o red que suministra<br>información; sin injerencia directa del Estado ni control<br>judicial (art. 63).", "<b>Cuentas bancarias / financieras controladas</b><br><b>Iniciativa: no previsto</b><br>No prevista.", "<b>Recabar información en lugares públicos</b><br><b>Iniciativa: no previsto</b><br>No prevista.", "<b>Cateo conjunto con la orden de aprehensión y reserva de identidad de los agentes</b><br><b>Iniciativa</b><br>Nivel de restricción a DDHH: <b>68</b>/100<br>Techo de la técnica: 80 · Proporción de alcance y umbral de este régimen: 0.85 → 80 × 0.85 = 68<br>Control judicial en este régimen: (J) juez previo<br><b>Limitaciones:</b> Cateo ordinario del CNPP por supletoriedad, para delitos<br>de corrupción; juez (art. 4 de la iniciativa; art. 16,<br>párr. 11, CPEUM).", "<b>Agente encubierto / operaciones encubiertas</b><br><b>Iniciativa</b><br>Nivel de restricción a DDHH: <b>70</b>/100<br>Techo de la técnica: 100 · Proporción de alcance y umbral de este régimen: 0.70 → 100 × 0.70 = 70<br>Control judicial en este régimen: sin juez previo<br><b>Limitaciones:</b> Infiltración en una «estructura criminal o red de<br>corrupción» identificada o solo sospechada, sin mínimo de<br>personas ni permanencia; nueva identidad y excluyente;<br>sospecha fundada e idoneidad; delitos de corrupción.<br>Autoriza la titular de la Fiscalía Anticorrupción, sin<br>juez (arts. 59, 60, 61 y 67)."], "hovertemplate": "%{text}<extra></extra>", "line": {"color": "#E67E22"}, "opacity": 0.85}, {"type": "scatterpolar", "fill": "toself", "name": "CNPP (delitos comunes)", "r": [45, 0, 59, 31, 13, 0, 0, 0, 64, 45], "theta": ["Agente<br>Encubierto", "Usuario<br>Simulado", "Vigilancia<br>Electrónica (J)", "Seguimiento<br>de Personas (J)", "Entrega<br>Vigilada", "Informante", "Cuentas<br>Controladas", "Info. en lugares<br>públicos (J*)", "Cateo con<br>aprehensión (J)", "Agente<br>Encubierto"], "text": ["<b>Agente encubierto / operaciones encubiertas</b><br><b>CNPP (delitos comunes)</b><br>Nivel de restricción a DDHH: <b>45</b>/100<br>Techo de la técnica: 100 · Proporción de alcance y umbral de este régimen: 0.45 → 100 × 0.45 = 45<br>Control judicial en este régimen: sin juez previo<br><b>Limitaciones:</b> Operaciones encubiertas genéricas para cualquier delito,<br>conforme a protocolos; no regula nueva identidad ni<br>infiltración. Autoriza el Fiscal o su delegado, sin juez<br>(art. 251, fr. IX, CNPP).", "<b>Usuario simulado</b><br><b>CNPP (delitos comunes): no previsto</b><br>No previsto.", "<b>Vigilancia electrónica</b><br><b>CNPP (delitos comunes)</b><br>Nivel de restricción a DDHH: <b>59</b>/100<br>Techo de la técnica: 85 · Proporción de alcance y umbral de este régimen: 0.70 → 85 × 0.70 = 59<br>Control judicial en este régimen: (J) juez previo<br><b>Limitaciones:</b> Intervención de comunicaciones privadas y localización<br>para cualquier delito, con juez federal (arts. 252, fr.<br>III, 291 y 303 CNPP).", "<b>Seguimiento de personas</b><br><b>CNPP (delitos comunes)</b><br>Nivel de restricción a DDHH: <b>31</b>/100<br>Techo de la técnica: 45 · Proporción de alcance y umbral de este régimen: 0.70 → 45 × 0.70 = 31<br>Control judicial en este régimen: (J) juez previo<br><b>Limitaciones:</b> Localización geográfica en tiempo real con juez de<br>control; en urgencia, el MP la ordena y el juez la<br>ratifica en 48 h (art. 303 CNPP).", "<b>Entrega vigilada</b><br><b>CNPP (delitos comunes)</b><br>Nivel de restricción a DDHH: <b>13</b>/100<br>Techo de la técnica: 18 · Proporción de alcance y umbral de este régimen: 0.70 → 18 × 0.70 = 13<br>Control judicial en este régimen: sin juez previo<br><b>Limitaciones:</b> Circulación controlada de bienes del delito para cualquier<br>delito; autoriza el Fiscal o su delegado, sin juez (art.<br>251, fr. IX).", "<b>Informante</b><br><b>CNPP (delitos comunes): no previsto</b><br>No previsto.", "<b>Cuentas bancarias / financieras controladas</b><br><b>CNPP (delitos comunes): no previsto</b><br>No previsto.", "<b>Recabar información en lugares públicos</b><br><b>CNPP (delitos comunes): no previsto</b><br>No previsto.", "<b>Cateo conjunto con la orden de aprehensión y reserva de identidad de los agentes</b><br><b>CNPP (delitos comunes)</b><br>Nivel de restricción a DDHH: <b>64</b>/100<br>Techo de la técnica: 80 · Proporción de alcance y umbral de este régimen: 0.80 → 80 × 0.80 = 64<br>Control judicial en este régimen: (J) juez previo<br><b>Limitaciones:</b> Orden judicial de cateo para cualquier delito (arts. 252,<br>fr. II, y 282-283 CNPP; art. 16, párr. 11, CPEUM).", "<b>Agente encubierto / operaciones encubiertas</b><br><b>CNPP (delitos comunes)</b><br>Nivel de restricción a DDHH: <b>45</b>/100<br>Techo de la técnica: 100 · Proporción de alcance y umbral de este régimen: 0.45 → 100 × 0.45 = 45<br>Control judicial en este régimen: sin juez previo<br><b>Limitaciones:</b> Operaciones encubiertas genéricas para cualquier delito,<br>conforme a protocolos; no regula nueva identidad ni<br>infiltración. Autoriza el Fiscal o su delegado, sin juez<br>(art. 251, fr. IX, CNPP)."], "hovertemplate": "%{text}<extra></extra>", "line": {"color": "#27AE60"}, "opacity": 0.85}];
   var li = {"polar": {"radialaxis": {"visible": true, "range": [0, 100], "angle": 60, "tickangle": 60}, "angularaxis": {"tickfont": {"size": 12}}}, "margin": {"t": 20, "b": 60, "l": 40, "r": 40}, "legend": {"orientation": "h", "y": -0.06, "yanchor": "top", "x": 0.5, "xanchor": "center"}, "hoverlabel": {"align": "left", "font": {"size": 12}, "namelength": 0}, "autosize": true};
   var cfg = {responsive: true, displayModeBar: false};
+  var gd = document.getElementById('radar');
+  var pv = document.getElementById('pv');
+  var pvBody = document.getElementById('pv-body');
+  var vis = ti.map(function(){ return true; });
+  var pinned = false, hoverT = null;
+  var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var COL = ['#C0392B', '#E67E22', '#27AE60'];
+
+  function fmt(h){
+    var k = '<b>Limitaciones:</b>', i = h.indexOf(k);
+    if (i < 0) return h;
+    return h.slice(0, i) + h.slice(i).replace(/<br\s*\/?>/g, ' ');
+  }
+  function hidePv(){ pinned = false; pv.style.display = 'none'; pv.classList.remove('pinned'); }
+  function placePv(cx, cy){
+    var de = document.documentElement, vw = de.clientWidth, vh = window.innerHeight, m = 8;
+    pv.style.maxHeight = (vh - 2*m) + 'px';
+    pv.style.visibility = 'hidden'; pv.style.display = 'block';
+    var w = pv.offsetWidth, h = pv.offsetHeight, x, y;
+    x = cx + 14; if (x + w > vw - m) x = cx - w - 14;
+    if (x < m) x = Math.max(m, Math.min((vw - w) / 2, vw - w - m));
+    y = cy + 14; if (y + h > vh - m) y = cy - h - 14;
+    if (y < m) y = Math.max(m, vh - h - m);
+    pv.style.left = (x + window.pageXOffset) + 'px';
+    pv.style.top = (y + window.pageYOffset) + 'px';
+    pv.style.visibility = 'visible';
+  }
+  function showPv(pt, ev, pin){
+    var html = ti[pt.curveNumber].text[pt.pointNumber];
+    if (!html) return;
+    pvBody.innerHTML = fmt(html);
+    pv.style.borderLeftColor = COL[pt.curveNumber] || '#2c3e50';
+    pv.classList.toggle('pinned', !!pin);
+    pinned = !!pin;
+    var e = ev && ev.event, cx, cy;
+    if (e && typeof e.clientX === 'number') { cx = e.clientX; cy = e.clientY; }
+    else { var r = gd.getBoundingClientRect(); cx = r.left + r.width/2; cy = r.top + r.height/2; }
+    placePv(cx, cy);
+    if (pin) { var b = pv.querySelector('.pv-x'); if (b && !canHover) { try { b.focus({preventScroll:true}); } catch(_){} } }
+  }
+
   function draw(){
-    var w = document.getElementById('radar').clientWidth;
-    li.polar.angularaxis.tickfont.size = Math.max(9, Math.min(13, Math.round(w/48)));
-    li.margin = {t:15,b:50,l:30,r:30};
-    li.polar.domain = {x: [0.08, 0.92], y: [0.1, 0.9]};
-    Plotly.react('radar', ti, li, cfg);
+    hidePv();
+    var w = gd.clientWidth;
+    var narrow = w < 520, mid = w < 820;
+    li.polar.angularaxis.tickfont.size = narrow ? 9 : (mid ? 11 : 13);
+    li.polar.radialaxis.tickfont = {size: narrow ? 9 : 11};
+    li.margin = narrow ? {t:10,b:10,l:10,r:10} : {t:15,b:15,l:30,r:30};
+    var padx = narrow ? 0.2 : (mid ? 0.16 : 0.12), pady = narrow ? 0.12 : 0.1;
+    li.polar.domain = {x: [padx, 1-padx], y: [pady, 1-pady]};
+    li.showlegend = false;
+    var tv = ti.map(function(t, i){
+      var c = {}; for (var k in t) c[k] = t[k];
+      delete c.hovertemplate; c.hoverinfo = 'none'; c.visible = vis[i];
+      return c;
+    });
+    Plotly.react('radar', tv, li, cfg).then(bind);
   }
+  var bound = false;
+  function bind(){
+    if (bound) return; bound = true;
+    gd.on('plotly_hover', function(ev){
+      if (!canHover || pinned || !ev.points || !ev.points.length) return;
+      clearTimeout(hoverT); showPv(ev.points[0], ev, false);
+    });
+    gd.on('plotly_unhover', function(){
+      if (pinned) return; clearTimeout(hoverT);
+      hoverT = setTimeout(function(){ if (!pinned) pv.style.display = 'none'; }, 80);
+    });
+    gd.on('plotly_click', function(ev){
+      if (!ev.points || !ev.points.length) return;
+      clearTimeout(hoverT); showPv(ev.points[0], ev, true);
+    });
+  }
+  document.addEventListener('pointerdown', function(e){
+    if (pinned && !pv.contains(e.target)) hidePv();
+  }, true);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') hidePv(); });
+  document.getElementById('pv-x').addEventListener('click', hidePv);
+
+  // Series
+  [].forEach.call(document.querySelectorAll('.series .chip'), function(b){
+    b.addEventListener('click', function(){
+      var i = +b.getAttribute('data-i'), on = !vis[i];
+      if (!on && vis.filter(Boolean).length === 1) return;
+      vis[i] = on; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      hidePv(); Plotly.restyle('radar', {visible: on}, [i]);
+    });
+  });
+
   if (window.Plotly) { draw(); } else { window.addEventListener('load', draw); }
-  if (window.ResizeObserver) {
-    var ro = new ResizeObserver(function(){ clearTimeout(window.__rt); window.__rt = setTimeout(draw, 120); });
-    ro.observe(document.getElementById('radar'));
-  } else {
-    window.addEventListener('resize', function(){ clearTimeout(window.__rt); window.__rt = setTimeout(draw, 150); });
+  var lastW = 0;
+  function onResize(){
+    clearTimeout(window.__rt);
+    window.__rt = setTimeout(function(){ var w = gd.clientWidth; if (w !== lastW) { lastW = w; draw(); } }, 150);
   }
+  if (window.ResizeObserver) { new ResizeObserver(onResize).observe(gd); }
+  else { window.addEventListener('resize', onResize); }
+})();
+
+/* Tabla: agrupar / desagrupar, expandir / contraer, ver por régimen. */
+(function(){
+  var tbl = document.getElementById('tbl'), tb = tbl.tBodies[0];
+  var rows = [].slice.call(tb.rows);
+  var origIdx = rows.map(function(r, i){ return i; });
+  rows.forEach(function(r){ r.classList.add('drow'); });
+  var heads = [].map.call(tbl.tHead.rows[0].cells, function(c){ return c.textContent; });
+
+  // Envolver cada línea de régimen (sin cambiar el texto) para poder verlas por régimen.
+  function regs(txt){
+    var i = txt.indexOf(':'); if (i < 0 || i > 45) return '';
+    var m = txt.slice(0, i).match(/LFCDO|Iniciativa|CNPP/g);
+    return m ? m.join(' ') : '';
+  }
+  rows.forEach(function(r){
+    [4, 6, 8].forEach(function(ci){
+      var td = r.cells[ci]; if (!td) return;
+      var parts = td.innerHTML.split(/<br\s*\/?>/i), lines = [];
+      parts.forEach(function(p, i){
+        var tail = (i < parts.length - 1) ? '<br>' : '';
+        if (p.replace(/<[^>]*>|\s/g, '') === '' && lines.length) { lines[lines.length-1].tail += tail; }
+        else { var tmp = document.createElement('div'); tmp.innerHTML = p; lines.push({html: p, tail: tail, reg: regs(tmp.textContent)}); }
+      });
+      td.innerHTML = lines.map(function(l){
+        return '<span class="ln"' + (l.reg ? ' data-reg="' + l.reg + '"' : '') + '>' + l.html + l.tail + '</span>';
+      }).join('');
+    });
+  });
+
+  function nums(r){
+    var t = r.cells[8].textContent;
+    function g(re, nm){ var m = t.match(re); return m ? nm + ' ' + m[1] : nm + ': no previsto'; }
+    return [
+      ['l', g(/LFCDO:\s*(\d+)/, 'LFCDO')],
+      ['i', g(/Iniciativa:\s*(\d+)/, 'Iniciativa')],
+      ['c', g(/CNPP \(delitos comunes\):\s*(\d+)/, 'CNPP')]
+    ];
+  }
+  function respKey(r){ var t = r.cells[5].textContent.trim(); return /^Parcial/.test(t) ? 'Parcial' : /^No aplica/.test(t) ? 'No aplica' : /^S[ií]/.test(t) ? 'Sí' : 'Otro'; }
+
+  var mode = 'tecnica', collapsed = {}, grpRows = [];
+  var live = document.getElementById('tstatus');
+  var btnAll = document.getElementById('b-exp'), btnNone = document.getElementById('b-col');
+
+  function mkHead(key, title, sub, chips, members){
+    var tr = document.createElement('tr'); tr.className = 'grp';
+    var td = document.createElement('td'); td.colSpan = 10;
+    var b = document.createElement('button'); b.type = 'button';
+    var open = !collapsed[key]; b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.innerHTML = '<span class="chev" aria-hidden="true"></span><span class="gt"></span>' + (chips ? '<span class="chips"></span>' : '') + (sub ? '<span class="gs"></span>' : '');
+    b.querySelector('.gt').textContent = title;
+    if (sub) b.querySelector('.gs').textContent = sub;
+    if (chips) { var cs = b.querySelector('.chips'); chips.forEach(function(c){ var s = document.createElement('span'); s.className = 'mini ' + c[0]; s.textContent = c[1]; cs.appendChild(s); }); }
+    tr.classList.toggle('closed', !open);
+    b.addEventListener('click', function(){ collapsed[key] = !collapsed[key]; apply(); });
+    td.appendChild(b); tr.appendChild(td);
+    grpRows.push({key: key, tr: tr, btn: b, members: members});
+    return tr;
+  }
+
+  function build(){
+    grpRows.forEach(function(g){ if (g.tr.parentNode) g.tr.parentNode.removeChild(g.tr); });
+    grpRows = [];
+    var frag = document.createDocumentFragment();
+    if (mode === 'none') { rows.forEach(function(r){ r.classList.remove('collapsed'); frag.appendChild(r); }); }
+    else if (mode === 'tecnica') {
+      rows.forEach(function(r, i){
+        var key = 't' + i;
+        frag.appendChild(mkHead(key, r.cells[0].textContent, '', nums(r), [r]));
+        frag.appendChild(r);
+      });
+    } else {
+      var order = ['Sí', 'Parcial', 'No aplica', 'Otro'], map = {};
+      rows.forEach(function(r){ var k = respKey(r); (map[k] = map[k] || []).push(r); });
+      order.forEach(function(k){
+        if (!map[k]) return;
+        var n = map[k].length;
+        frag.appendChild(mkHead('r' + k, k + ' (' + n + (n === 1 ? ' técnica' : ' técnicas') + ')', heads[5], null, map[k]));
+        map[k].forEach(function(r){ frag.appendChild(r); });
+      });
+    }
+    tb.appendChild(frag);
+    apply(false);
+  }
+  function apply(announce, key){
+    grpRows.forEach(function(g){
+      var open = !collapsed[g.key];
+      g.btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      g.tr.classList.toggle('closed', !open);
+      g.members.forEach(function(r){ r.classList.toggle('collapsed', !open); });
+    });
+    var g = mode !== 'none';
+    btnAll.disabled = btnNone.disabled = !g;
+  }
+  function setAll(open){ grpRows.forEach(function(g){ collapsed[g.key] = !open; }); apply(); live.textContent = open ? 'Todos los grupos expandidos.' : 'Todos los grupos contraídos.'; }
+  btnAll.addEventListener('click', function(){ setAll(true); });
+  btnNone.addEventListener('click', function(){ setAll(false); });
+
+  function setMode(m, keep){
+    mode = m; if (!keep) collapsed = {};
+    [].forEach.call(document.querySelectorAll('[data-mode]'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m ? 'true' : 'false'); });
+    build();
+  }
+  [].forEach.call(document.querySelectorAll('[data-mode]'), function(b){ b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); }); });
+
+  var REG = ['LFCDO', 'Iniciativa', 'CNPP'];
+  [].forEach.call(document.querySelectorAll('button[data-rg]'), function(b){
+        b.addEventListener('click', function(){
+      var v = b.getAttribute('data-rg');
+      REG.forEach(function(x){ tbl.classList.remove('reg-' + x); });
+      if (v !== 'todos') tbl.classList.add('reg-' + v);
+      [].forEach.call(document.querySelectorAll('button[data-rg]'), function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      live.textContent = v === 'todos' ? '' : 'Vista filtrada: se muestran solo los textos del régimen ' + v + '. Las columnas generales se mantienen.';
+    });
+  });
+
+  // Por defecto: agrupado por técnica; en pantallas angostas empieza contraído.
+  if (window.matchMedia('(max-width: 700px)').matches) { rows.forEach(function(r, i){ collapsed['t' + i] = true; }); setMode('tecnica', true); }
+  else setMode('tecnica');
 })();
 </script>
+
 </body>
 </html>
