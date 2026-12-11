@@ -1,0 +1,44 @@
+﻿DATOS ABIERTOS: COMPARATIVO DE TÉCNICAS ESPECIALES DE INVESTIGACIÓN
+Iniciativa de Ley General para Investigar y Sancionar los Delitos por Hechos de Corrupción, LFCDO y CNPP
+
+Autor y titular de la obra
+  José de Jesús González Cruz
+  Articulista en Foro Jurídico: https://forojuridico.mx/author/jose-de-jesus-gonzalez-cruz/
+  X: @josedejesusgc (https://x.com/josedejesusgc)
+  LinkedIn: https://mx.linkedin.com/in/josedejesusgc
+  Sitio del comparativo: https://josedejesusgc.github.io/comparativo-tecnicas-especiales/
+
+Cómo citar
+  González Cruz, José de Jesús. Comparativo de técnicas especiales de investigación: Iniciativa de Ley, LFCDO y CNPP. Datos abiertos (CSV), versión del 11 de diciembre de 2026. https://josedejesusgc.github.io/comparativo-tecnicas-especiales/
+
+Contenido del paquete
+  00_diccionario_de_variables.csv     Diccionario de todas las variables de los 6 archivos: 99 variables, 8 columnas
+  01_delitos_iniciativa.csv           26 delitos (arts. 17 a 42 de la Iniciativa de Ley), 35 columnas
+  02_tecnicas_comparativo.csv         27 registros: 9 ejes de la gráfica × 3 regímenes, 21 columnas
+  03_matriz_exclusion_probatoria.csv  156 celdas: 26 delitos × 6 técnicas especiales, 13 columnas
+  04_marco_constitucional_lfcdo_cnpp.csv  51 normas y criterios de la CPEUM, la LFCDO, el CNPP, la SCJN y la Iniciativa de Ley, 12 columnas
+  05_metricas_y_evaluacion_sitio.csv  18 métricas, fórmulas y reglas del sitio, 10 columnas
+  Cada fila de cada CSV incluye las columnas “autor” y “fuente_sitio”.
+
+Amnistía e indulto
+  El archivo 01 indica, para cada uno de los 26 delitos, la prohibición de indulto y de amnistía
+  del art. 11 de la Iniciativa de Ley y las disposiciones de la CPEUM con las que presenta posibles
+  antinomias Constitucionales. El archivo 04 incluye esas disposiciones (N45 a N51) y el archivo 05,
+  las métricas M17 y M18.
+
+Formato
+  CSV en UTF-8 con BOM, separador coma, comillas dobles cuando el texto lo requiere.
+  Excel: abrir directamente. R: read.csv(archivo, fileEncoding = "UTF-8-BOM").
+  Python: pandas.read_csv(archivo, encoding = "utf-8-sig").
+
+Fuentes (versiones consultadas)
+  Constitución Política de los Estados Unidos Mexicanos (CPEUM): última reforma DOF 07-10-2026.
+  Ley Federal contra la Delincuencia Organizada (LFCDO): última reforma DOF 28-11-2025.
+  Código Nacional de Procedimientos Penales (CNPP): última reforma DOF 28-11-2025.
+  Iniciativa de Ley: Gaceta del Senado, 8 de diciembre de 2026.
+  Suprema Corte de Justicia de la Nación (SCJN): AI 32/2012; AI 10/2014 y su acumulada 11/2014; AI 130/2019 y su acumulada 136/2019.
+
+Alcance
+  Los puntajes, techos, proporciones y niveles de riesgo son criterio propio del autor conforme a la
+  metodología del sitio; no son pronunciamientos judiciales. Al reutilizar estos datos, cite al autor
+  y el sitio de origen.
