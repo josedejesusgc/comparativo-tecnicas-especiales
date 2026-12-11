@@ -373,21 +373,20 @@ html.dlg-open { overflow: hidden; }
   #mx-ctl .mx-key { flex: 1 1 100%; }
   #mx-ctl .mx-key button { flex: 1 1 0; justify-content: center; }
 }
-/* CONTADOR DE VISITAS 2026-12-11 */
-.vis-row { display: flex; justify-content: flex-end; width: 100%; min-width: 0; margin: -4px 0 8px; }
+/* CONTADOR DE VISITAS 2026-12-11 (en el pie de página) */
+.pie { max-width: 1280px; margin: 6px auto 4px; padding: 10px 0 2px; border-top: 1px solid var(--line); }
+.vis-row { display: flex; justify-content: flex-end; width: 100%; min-width: 0; margin: 0; }
 .vis-box { display: inline-flex; align-items: baseline; gap: 4px; max-width: 100%; padding: 3px 12px; border: 1px solid #c9d3dd; border-right: 4px solid var(--navy); border-radius: 8px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.07); color: var(--muted); font-size: 13px; line-height: 1.5; text-align: right; white-space: nowrap; }
 .vis-l { font-weight: 600; color: var(--navy); letter-spacing: .01em; }
 .vis-n { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; min-width: 1.2em; display: inline-block; text-align: right; }
-@media (max-width: 700px) { .vis-row { margin: -2px 0 8px; } .vis-box { font-size: 12.5px; padding: 2px 10px; } }
-@media print { .vis-row { display: none !important; } }
+@media (max-width: 700px) { .pie { padding-top: 8px; } .vis-box { font-size: 12.5px; padding: 2px 10px; } }
+@media print { .pie, .vis-row { display: none !important; } }
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>Comparativo Interactivo de Técnicas Especiales de Investigación<br>Restricción a Derechos Humanos</h1>
 <details class="box ante" id="antecedente"><summary><b>Antecedente:</b> estas gráficas y tablas se construyeron a raíz del artículo de opinión del autor sobre la Iniciativa de Ley General para Investigar y Sancionar los Delitos por Hechos de Corrupción. <span class="ante-m">Ver más</span></summary><p>El artículo se titula “Combatir la corrupción con reglas de delincuencia organizada: análisis de la Iniciativa de Ley General para Investigar Delitos por Hechos de Corrupción” y analiza la Iniciativa con proyecto de decreto por el que se expide la Ley General para Investigar y Sancionar los Delitos por Hechos de Corrupción (Iniciativa de Ley), publicada en la Gaceta del Senado el 8 de diciembre de 2026. Las gráficas y tablas comparan sus técnicas especiales de investigación con las de la Ley Federal contra la Delincuencia Organizada (LFCDO) y con las técnicas de investigación del Código Nacional de Procedimientos Penales (CNPP), y miden su nivel de restricción a derechos humanos (DDHH) a la luz de la Constitución Política de los Estados Unidos Mexicanos (CPEUM). En los ejes de la gráfica, la marca de Control Judicial (CJ) indica que al menos un régimen lo exige de forma previa para esa técnica, y (CJ*), que solo lo exige en ciertos supuestos.</p></details>
-<!-- CONTADOR DE VISITAS 2026-12-11 -->
-<div class="vis-row" id="visitas-row" data-ui="1"><div class="vis-box" id="visitas" role="status" aria-live="polite" aria-atomic="true" title="Recuento de visitas al sitio y de acciones de agrupar o desagrupar sus apartados"><span class="vis-l">Visitas</span><span class="vis-sep" aria-hidden="true">:</span> <span class="vis-n" id="visitas-n">&nbsp;</span></div></div>
 
 <div class="box">
 <p class="hint">Pasa el cursor o toca un punto para ver el valor y las limitaciones que lo justifican; toca el nombre de una técnica para ver qué es.</p>
@@ -562,6 +561,11 @@ html.dlg-open { overflow: hidden; }
 </details>
 
 <p class="leyenda">Metodología y elaboración de tablas por el autor: José de Jesús González Cruz<br><span class="contacto"><a href="https://forojuridico.mx/author/jose-de-jesus-gonzalez-cruz/" target="_blank" rel="noopener noreferrer">Articulista en Foro Jurídico</a><span class="sep" aria-hidden="true"> · </span><span class="nw">Red social X: <a href="https://x.com/josedejesusgc" target="_blank" rel="noopener noreferrer">@josedejesusgc</a></span><span class="sep" aria-hidden="true"> · </span><a href="https://mx.linkedin.com/in/josedejesusgc" target="_blank" rel="noopener noreferrer">LinkedIn</a></span><br>Los porcentajes son criterio propio del autor, conforme a la metodología indicada. Los valores utilizados para las métricas pueden variar si se identifica una mejora en su análisis o proyección.</p>
+
+<footer class="pie" id="pie" data-ui="1">
+<!-- CONTADOR DE VISITAS 2026-12-11 (movido al pie) -->
+<div class="vis-row" id="visitas-row" data-ui="1"><div class="vis-box" id="visitas" role="status" aria-live="polite" aria-atomic="true" title="Recuento de visitas al sitio y de acciones de agrupar o desagrupar sus apartados"><span class="vis-l">Visitas</span><span class="vis-sep" aria-hidden="true">:</span> <span class="vis-n" id="visitas-n">&nbsp;</span></div></div>
+</footer>
 
 </div>
 <div class="pv" id="pv" role="dialog" aria-label="Detalle del punto" data-ui="1"><button type="button" class="pv-x" id="pv-x" aria-label="Cerrar">&times;</button><div id="pv-body"></div></div>
