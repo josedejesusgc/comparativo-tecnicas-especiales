@@ -376,7 +376,7 @@ html.dlg-open { overflow: hidden; }
 /* CONTADOR DE VISITAS 2026-12-11 (en el pie de página) */
 .pie { margin: 0; padding: 0; }
 .pie .leyenda { margin-bottom: 0; }
-.vis-row { display: flex; justify-content: flex-end; width: 100%; min-width: 0; margin: 8px 0 0; }
+.vis-row { display: flex; justify-content: center; width: 100%; min-width: 0; margin: 8px 0 0; }
 .vis-box { display: inline-flex; align-items: baseline; gap: 4px; max-width: 100%; padding: 3px 12px; border: 1px solid #c9d3dd; border-right: 4px solid var(--navy); border-radius: 8px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.07); color: var(--muted); font-size: 13px; line-height: 1.5; text-align: right; white-space: nowrap; }
 .vis-l { font-weight: 600; color: var(--navy); letter-spacing: .01em; }
 .vis-n { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; min-width: 1.2em; display: inline-block; text-align: right; }
@@ -871,9 +871,10 @@ window.__initTabla = function(){
     if (window.ResizeObserver && c) new ResizeObserver(s).observe(c);
   })();
 
-  // Por defecto: agrupado por técnica; en pantallas angostas empieza contraído.
-  if (window.matchMedia('(max-width: 700px)').matches) { rows.forEach(function(r, i){ collapsed['t' + i] = true; }); setMode('tecnica', true); }
-  else setMode('tecnica');
+  // Por defecto: agrupado por técnica.
+  // Todos los grupos contraídos al abrir, en escritorio y en móvil (sin clics: no afecta al contador).
+  rows.forEach(function(r, i){ collapsed['t' + i] = true; });
+  setMode('tecnica', true);
 };
 </script>
 
@@ -951,7 +952,8 @@ window.__initMatriz = function(){
   });
 
   // Controles de la matriz
-  var tech = 'all', riskF = 'all', group = 'riesgo', collapsed = {}, groups = [];
+  // Por defecto: agrupada por nivel de riesgo del delito y con los tres grupos (Alto, Medio, Bajo) contraídos.
+  var tech = 'all', riskF = 'all', group = 'riesgo', collapsed = {'riesgoAlto': true, 'riesgoMedio': true, 'riesgoBajo': true}, groups = [];
   var st = document.getElementById('mx-status');
   var bExp = document.getElementById('mx-exp'), bCol = document.getElementById('mx-col');
   function visCols(){ return tech === 'all' ? TECH : [tech]; }
@@ -1029,6 +1031,8 @@ window.__initMatriz = function(){
     riskF = (riskF === v) ? 'all' : v;
     ba.setAttribute('aria-pressed', riskF === 'alto' ? 'true' : 'false');
     bmb.setAttribute('aria-pressed', riskF === 'mb' ? 'true' : 'false');
+    // Al activar un filtro de riesgo se despliegan los grupos para que el resultado se vea aunque estuvieran contraídos.
+    if (riskF !== 'all') collapsed = {};
     refresh();
   }
   ba.addEventListener('click', function(){ setRisk('alto'); });
