@@ -476,12 +476,23 @@ body { background: #756f70; }
 .dat-bz { font-size: 14px; min-height: 44px; padding: 10px 16px; margin-top: 0; }
 @media (max-width: 600px) { .dat-g { grid-template-columns: 1fr; } .dat-bz { width: 100%; } }
 @media print { .dat-b { display: none !important; } .dat-c { break-inside: avoid; } }
+
+/* TRANSPARENCIA LIGERA t146: deja intuir el fondo con partículas detrás de las tarjetas principales */
+.wrap > h1, .ante, details.acc, .leyenda, .vis-box { background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.wrap > .box { background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+#radar .main-svg { background: transparent !important; }
+details.acc .acc-b > .box { background: transparent; box-shadow: none; border-color: transparent; }
+@media print {
+  .wrap > h1, .ante, .box, .wrap > .box, details.acc, details.acc .acc-b > .box, .leyenda, .vis-box { background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .pv, .tipo-dlg, dialog { background: #fff !important; }
+  #radar .main-svg { background: #fff !important; }
+}
 </style>
 </head>
 <body>
 <canvas id="starfield" aria-hidden="true"></canvas>
 <div class="wrap">
-<h1>Comparativo Interactivo de Técnicas Especiales de Investigación<br>Restricción a Derechos Humanos</h1>
+<h1>Comparativo Interactivo de Técnicas Especiales de Investigación<br>Restricción a Derechos Humanos en Delincuencia Organizada y delitos cometidos por hechos de corrupción</h1>
 <details class="box ante" id="antecedente"><summary><b>Antecedente:</b> este sitio web se construyó a raíz del artículo de opinión “Combatir la corrupción con reglas de delincuencia organizada”, elaborado por José de Jesús González Cruz. <span class="ante-m">Ver más</span></summary><p>El título completo del artículo es “Combatir la corrupción con reglas de delincuencia organizada: análisis de la Iniciativa de Ley General para Investigar Delitos por Hechos de Corrupción”. Analiza la Iniciativa con proyecto de decreto por el que se expide la Ley General para Investigar y Sancionar los Delitos por Hechos de Corrupción (Iniciativa de Ley), publicada en la Gaceta del Senado el 8 de diciembre de 2026.</p><p>Las gráficas y tablas comparan sus técnicas especiales de investigación con las de la Ley Federal contra la Delincuencia Organizada (LFCDO) y con las técnicas de investigación del Código Nacional de Procedimientos Penales (CNPP), y miden su nivel de restricción a derechos humanos (DDHH) a la luz de la Constitución Política de los Estados Unidos Mexicanos (CPEUM).</p><p>Las etiquetas (CJ) y (CJ*) de la gráfica remiten al Control Judicial (CJ) previo; su explicación está justo debajo de los botones de técnicas.</p></details>
 
 <div class="box">
