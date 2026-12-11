@@ -373,12 +373,21 @@ html.dlg-open { overflow: hidden; }
   #mx-ctl .mx-key { flex: 1 1 100%; }
   #mx-ctl .mx-key button { flex: 1 1 0; justify-content: center; }
 }
+/* CONTADOR DE VISITAS 2026-12-11 */
+.vis-row { display: flex; justify-content: flex-end; width: 100%; min-width: 0; margin: -4px 0 8px; }
+.vis-box { display: inline-flex; align-items: baseline; gap: 4px; max-width: 100%; padding: 3px 12px; border: 1px solid #c9d3dd; border-right: 4px solid var(--navy); border-radius: 8px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.07); color: var(--muted); font-size: 13px; line-height: 1.5; text-align: right; white-space: nowrap; }
+.vis-l { font-weight: 600; color: var(--navy); letter-spacing: .01em; }
+.vis-n { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; min-width: 1.2em; display: inline-block; text-align: right; }
+@media (max-width: 700px) { .vis-row { margin: -2px 0 8px; } .vis-box { font-size: 12.5px; padding: 2px 10px; } }
+@media print { .vis-row { display: none !important; } }
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>Comparativo Interactivo de Técnicas Especiales de Investigación<br>Restricción a Derechos Humanos</h1>
 <details class="box ante" id="antecedente"><summary><b>Antecedente:</b> estas gráficas y tablas se construyeron a raíz del artículo de opinión del autor sobre la Iniciativa de Ley General para Investigar y Sancionar los Delitos por Hechos de Corrupción. <span class="ante-m">Ver más</span></summary><p>El artículo se titula “Combatir la corrupción con reglas de delincuencia organizada: análisis de la Iniciativa de Ley General para Investigar Delitos por Hechos de Corrupción” y analiza la Iniciativa con proyecto de decreto por el que se expide la Ley General para Investigar y Sancionar los Delitos por Hechos de Corrupción (Iniciativa de Ley), publicada en la Gaceta del Senado el 8 de diciembre de 2026. Las gráficas y tablas comparan sus técnicas especiales de investigación con las de la Ley Federal contra la Delincuencia Organizada (LFCDO) y con las técnicas de investigación del Código Nacional de Procedimientos Penales (CNPP), y miden su nivel de restricción a derechos humanos (DDHH) a la luz de la Constitución Política de los Estados Unidos Mexicanos (CPEUM). En los ejes de la gráfica, la marca de Control Judicial (CJ) indica que al menos un régimen lo exige de forma previa para esa técnica, y (CJ*), que solo lo exige en ciertos supuestos.</p></details>
+<!-- CONTADOR DE VISITAS 2026-12-11 -->
+<div class="vis-row" id="visitas-row" data-ui="1"><div class="vis-box" id="visitas" role="status" aria-live="polite" aria-atomic="true" title="Recuento de visitas al sitio y de acciones de agrupar o desagrupar sus apartados"><span class="vis-l">Visitas</span><span class="vis-sep" aria-hidden="true">:</span> <span class="vis-n" id="visitas-n">&nbsp;</span></div></div>
 
 <div class="box">
 <p class="hint">Pasa el cursor o toca un punto para ver el valor y las limitaciones que lo justifican; toca el nombre de una técnica para ver qué es.</p>
@@ -1209,6 +1218,138 @@ window.__initTecnicas = function(){
   }, true);
   window.addEventListener('beforeprint', function(){ var a = document.getElementById('antecedente'); if (a) a.open = true; });
   gd.addEventListener('mousemove', function(e){ gd.style.cursor = hit(e) ? 'pointer' : ''; });
+})();
+</script>
+<script>
+/* CONTADOR DE VISITAS 2026-12-11
+   Suma 1 al cargar o refrescar la página y 1 por cada acción real del usuario que agrupe o desagrupe
+   un apartado (details, botones de agrupación/expansión de técnicas, tabla y matriz, Abrir/Cerrar todo).
+   Conteo global: Abacus (https://abacus.jasoncameron.dev), con cola para clics rápidos.
+   Si el navegador bloquea la petición externa, se usa un recuento local (localStorage). */
+(function(){
+  var out = document.getElementById('visitas-n');
+  if (!out) return;
+  var HIT = 'https://abacus.jasoncameron.dev/hit/josedejesusgc-comparativo-tecnicas/visitas';
+  var GET = 'https://abacus.jasoncameron.dev/get/josedejesusgc-comparativo-tecnicas/visitas';
+  var LS_LAST = 'visitas_comparativo_ultimo', LS_LOCAL = 'visitas_comparativo_local';
+  var queue = 0, busy = false, remote = true, timer = null, shown = null, fails = 0, resync = false, sentAt = [];
+
+  function lsGet(k){ try { var v = parseInt(localStorage.getItem(k), 10); return isFinite(v) && v >= 0 ? v : null; } catch(e){ return null; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, String(v)); } catch(e){} }
+  function fmt(n){ try { return n.toLocaleString('es-MX'); } catch(e){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); } }
+  function render(n){
+    n = Math.floor(Number(n));
+    if (!isFinite(n) || n < 0) return;
+    if (shown !== null && n < shown) n = shown; /* nunca retroceder en pantalla */
+    shown = n;
+    out.textContent = fmt(n);
+  }
+  function localBump(times){
+    var base = lsGet(LS_LOCAL);
+    if (base === null) base = Math.max(lsGet(LS_LAST) || 0, shown || 0);
+    base += times;
+    lsSet(LS_LOCAL, base);
+    render(base);
+  }
+  function request(url){
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var to = ctrl ? setTimeout(function(){ ctrl.abort(); }, 10000) : null;
+    var opts = {method: 'GET', mode: 'cors', cache: 'no-store', credentials: 'omit'};
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(url, opts).then(function(r){
+      if (to) clearTimeout(to);
+      if (r.status === 429) { var e = new Error('rate'); e.rate = true; throw e; }
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }, function(err){ if (to) clearTimeout(to); throw err; }).then(function(j){
+      var v = j && Number(j.value);
+      if (!isFinite(v) || v < 0) throw new Error('valor');
+      return Math.floor(v);
+    });
+  }
+  function schedule(ms){ clearTimeout(timer); timer = setTimeout(pump, ms); }
+  var blocked = false;
+  function pump(){
+    if (busy) return;
+    if (!remote) { var t = queue; queue = 0; if (t > 0) localBump(t); return; }
+    if (blocked) { schedule(300); return; }
+    var now = Date.now();
+    sentAt = sentAt.filter(function(t){ return now - t < 10000; });
+    if (sentAt.length >= 24) { schedule(10000 - (now - sentAt[0]) + 100); return; }
+    sentAt.push(now);
+    if (queue <= 0) { if (resync) { resync = false; readOnly(); } return; }
+    busy = true;
+    queue--;
+    request(HIT).then(function(v){
+      fails = 0;
+      var prevLocal = lsGet(LS_LOCAL);
+      if (prevLocal !== null && prevLocal > v) v = prevLocal; /* conservar lo contado sin conexión */
+      render(v + queue); /* suma visual de lo que siga en cola */
+      lsSet(LS_LAST, shown);
+      busy = false;
+      if (queue > 0) schedule(120); else if (resync) schedule(120);
+    }, function(err){
+      busy = false;
+      queue++;
+      if (err && err.rate) { blocked = true; setTimeout(function(){ blocked = false; pump(); }, 4000); return; }
+      fails++;
+      if (fails < 2) { schedule(1200); return; }
+      remote = false; /* peticiones externas bloqueadas: recuento local */
+      pump();
+    });
+  }
+  function readOnly(){
+    if (busy || !remote) return;
+    busy = true;
+    request(GET).then(function(v){
+      var prevLocal = lsGet(LS_LOCAL);
+      if (prevLocal !== null && prevLocal > v) v = prevLocal;
+      render(v + queue); lsSet(LS_LAST, shown); busy = false;
+      if (queue > 0) schedule(120);
+    }, function(){ busy = false; if (queue > 0) schedule(120); });
+  }
+  function bump(){
+    queue++;
+    if (shown !== null) render(shown + 1); /* respuesta visual inmediata */
+    if (!busy) schedule(remote ? 250 : 0);
+  }
+
+  /* ---- Qué acciones cuentan ---- */
+  var BTN_SEL = [
+    '#acc-open', '#acc-close',                                   /* Abrir todo / Cerrar todo */
+    '[data-mode]', '#b-exp', '#b-col', 'tr.grp > td > button',    /* tabla comparativa: agrupar, expandir, contraer, grupos */
+    '[data-mg]', '#mx-exp', '#mx-col', 'tr.mxg button',           /* matriz de riesgo: agrupar, expandir, contraer, grupos */
+    '[data-tg]', '#tq-exp', '#tq-col'                             /* técnicas: por ordenamiento, desplegar, plegar */
+  ].join(', ');
+  function onAction(key){ bump(); }
+  var pendingDetails = null;
+  document.addEventListener('click', function(e){
+    if (!e.isTrusted) return; /* ignora clics sintéticos */
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#visitas-row')) return;
+    var sum = t.closest('summary');
+    if (sum && sum.parentNode && sum.parentNode.tagName === 'DETAILS') {
+      if (t.closest('a, button, input, select, textarea, label')) return;
+      pendingDetails = sum.parentNode; /* se confirma cuando el details cambie de estado */
+      return;
+    }
+    var b = t.closest('button');
+    if (b && b.matches(BTN_SEL)) onAction(b);
+  }, true);
+  document.addEventListener('toggle', function(e){
+    var d = e.target;
+    if (d && d === pendingDetails) { pendingDetails = null; onAction(d); }
+  }, true);
+
+  window.addEventListener('focus', function(){ if (remote && !busy && queue <= 0) { resync = true; schedule(200); } else if (remote) resync = true; });
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible' && remote && !busy && queue <= 0) { resync = true; schedule(200); } });
+
+  /* ---- Carga o refresco: +1 ---- */
+  var last = lsGet(LS_LAST);
+  if (last !== null && last > 0) render(last); /* muestra el último valor conocido mientras llega el nuevo */
+  queue++;
+  pump();
 })();
 </script>
 </body>
