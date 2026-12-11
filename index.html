@@ -374,12 +374,13 @@ html.dlg-open { overflow: hidden; }
   #mx-ctl .mx-key button { flex: 1 1 0; justify-content: center; }
 }
 /* CONTADOR DE VISITAS 2026-12-11 (en el pie de página) */
-.pie { max-width: 1280px; margin: 6px auto 4px; padding: 10px 0 2px; border-top: 1px solid var(--line); }
-.vis-row { display: flex; justify-content: flex-end; width: 100%; min-width: 0; margin: 0; }
+.pie { margin: 0; padding: 0; }
+.pie .leyenda { margin-bottom: 0; }
+.vis-row { display: flex; justify-content: flex-end; width: 100%; min-width: 0; margin: 8px 0 0; }
 .vis-box { display: inline-flex; align-items: baseline; gap: 4px; max-width: 100%; padding: 3px 12px; border: 1px solid #c9d3dd; border-right: 4px solid var(--navy); border-radius: 8px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.07); color: var(--muted); font-size: 13px; line-height: 1.5; text-align: right; white-space: nowrap; }
 .vis-l { font-weight: 600; color: var(--navy); letter-spacing: .01em; }
 .vis-n { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; min-width: 1.2em; display: inline-block; text-align: right; }
-@media (max-width: 700px) { .pie { padding-top: 8px; } .vis-box { font-size: 12.5px; padding: 2px 10px; } }
+@media (max-width: 700px) { .vis-row { margin-top: 6px; } .vis-box { font-size: 12.5px; padding: 2px 10px; } }
 @media print { .pie, .vis-row { display: none !important; } }
 </style>
 </head>
@@ -560,12 +561,12 @@ html.dlg-open { overflow: hidden; }
 </div>
 </details>
 
-<p class="leyenda">Metodología y elaboración de tablas por el autor: José de Jesús González Cruz<br><span class="contacto"><a href="https://forojuridico.mx/author/jose-de-jesus-gonzalez-cruz/" target="_blank" rel="noopener noreferrer">Articulista en Foro Jurídico</a><span class="sep" aria-hidden="true"> · </span><span class="nw">Red social X: <a href="https://x.com/josedejesusgc" target="_blank" rel="noopener noreferrer">@josedejesusgc</a></span><span class="sep" aria-hidden="true"> · </span><a href="https://mx.linkedin.com/in/josedejesusgc" target="_blank" rel="noopener noreferrer">LinkedIn</a></span><br>Los porcentajes son criterio propio del autor, conforme a la metodología indicada. Los valores utilizados para las métricas pueden variar si se identifica una mejora en su análisis o proyección.</p>
-
 <footer class="pie" id="pie" data-ui="1">
-<!-- CONTADOR DE VISITAS 2026-12-11 (movido al pie) -->
+<p class="leyenda">Metodología y elaboración de tablas por el autor: José de Jesús González Cruz<br><span class="contacto"><a href="https://forojuridico.mx/author/jose-de-jesus-gonzalez-cruz/" target="_blank" rel="noopener noreferrer">Articulista en Foro Jurídico</a><span class="sep" aria-hidden="true"> · </span><span class="nw">Red social X: <a href="https://x.com/josedejesusgc" target="_blank" rel="noopener noreferrer">@josedejesusgc</a></span><span class="sep" aria-hidden="true"> · </span><a href="https://mx.linkedin.com/in/josedejesusgc" target="_blank" rel="noopener noreferrer">LinkedIn</a></span><br>Los porcentajes son criterio propio del autor, conforme a la metodología indicada. Los valores utilizados para las métricas pueden variar si se identifica una mejora en su análisis o proyección.</p>
+<!-- CONTADOR DE VISITAS 2026-12-11 (al cierre del bloque de autor, al pie) -->
 <div class="vis-row" id="visitas-row" data-ui="1"><div class="vis-box" id="visitas" role="status" aria-live="polite" aria-atomic="true" title="Recuento de visitas al sitio y de acciones de agrupar o desagrupar sus apartados"><span class="vis-l">Visitas</span><span class="vis-sep" aria-hidden="true">:</span> <span class="vis-n" id="visitas-n">&nbsp;</span></div></div>
 </footer>
+
 
 </div>
 <div class="pv" id="pv" role="dialog" aria-label="Detalle del punto" data-ui="1"><button type="button" class="pv-x" id="pv-x" aria-label="Cerrar">&times;</button><div id="pv-body"></div></div>
