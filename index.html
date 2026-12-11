@@ -373,7 +373,7 @@ html.dlg-open { overflow: hidden; }
 <body>
 <div class="wrap">
 <h1>Comparativo Interactivo de Técnicas Especiales de Investigación<br>Restricción a Derechos Humanos</h1>
-<details class="box ante" id="antecedente"><summary><b>Antecedente:</b> estas gráficas y tablas se construyeron a raíz del artículo de opinión del autor sobre la Iniciativa de Ley General para Investigar y Sancionar los Delitos por Hechos de Corrupción. <span class="ante-m">Ver más</span></summary><p>El artículo se titula “Por qué la iniciativa de la Ley General en materia de delitos de corrupción debe ajustarse o replantearse” y analiza la Iniciativa con proyecto de decreto por el que se expide la Ley General para Investigar y Sancionar los Delitos por Hechos de Corrupción (Iniciativa de Ley), publicada en la Gaceta del Senado el 8 de diciembre de 2026. Las gráficas y tablas comparan sus técnicas especiales de investigación con las de la Ley Federal contra la Delincuencia Organizada (LFCDO) y con las técnicas de investigación del Código Nacional de Procedimientos Penales (CNPP), y miden su nivel de restricción a derechos humanos (DDHH) a la luz de la Constitución Política de los Estados Unidos Mexicanos (CPEUM). En los ejes de la gráfica, la marca de Control Judicial (CJ) indica que al menos un régimen lo exige de forma previa para esa técnica, y (CJ*), que solo lo exige en ciertos supuestos.</p></details>
+<details class="box ante" id="antecedente"><summary><b>Antecedente:</b> estas gráficas y tablas se construyeron a raíz del artículo de opinión del autor sobre la Iniciativa de Ley General para Investigar y Sancionar los Delitos por Hechos de Corrupción. <span class="ante-m">Ver más</span></summary><p>El artículo se titula “Combatir la corrupción con reglas de delincuencia organizada: análisis de la Iniciativa de Ley General para Investigar Delitos por Hechos de Corrupción” y analiza la Iniciativa con proyecto de decreto por el que se expide la Ley General para Investigar y Sancionar los Delitos por Hechos de Corrupción (Iniciativa de Ley), publicada en la Gaceta del Senado el 8 de diciembre de 2026. Las gráficas y tablas comparan sus técnicas especiales de investigación con las de la Ley Federal contra la Delincuencia Organizada (LFCDO) y con las técnicas de investigación del Código Nacional de Procedimientos Penales (CNPP), y miden su nivel de restricción a derechos humanos (DDHH) a la luz de la Constitución Política de los Estados Unidos Mexicanos (CPEUM). En los ejes de la gráfica, la marca de Control Judicial (CJ) indica que al menos un régimen lo exige de forma previa para esa técnica, y (CJ*), que solo lo exige en ciertos supuestos.</p></details>
 
 <div class="box">
 <p class="hint">Pasa el cursor o toca un punto para ver el valor y las limitaciones que lo justifican; toca el nombre de una técnica para ver qué es.</p>
@@ -628,7 +628,13 @@ html.dlg-open { overflow: hidden; }
   zRs.addEventListener('click', function(){ applyZoom(0, true); });
   panel.addEventListener('scroll', function(){ if (!settling && pv.style.display === 'block') hidePv(); }, {passive: true});
   // Con el dedo, la gráfica no debe bloquear el desplazamiento: se evita que Plotly cancele el gesto táctil; el toque simple sigue abriendo el globo.
-  panel.addEventListener('touchstart', function(e){ e.stopPropagation(); }, {capture: true, passive: true});
+  // Con el dedo, la gráfica no debe bloquear el desplazamiento de la página; pero los controles propios de Plotly
+  // (el borde del círculo, que rota la gráfica, y el tirador de la línea de grados) sí deben recibir el toque para poder arrastrarse.
+  panel.addEventListener('touchstart', function(e){
+    var t = e.target, c = t && t.getAttribute ? (t.getAttribute('class') || '') : '';
+    if (/(^|\s)(angulardrag|radialdrag|radialdrag-inner)(\s|$)/.test(c)) return;
+    e.stopPropagation();
+  }, {capture: true, passive: true});
   window.addEventListener('beforeprint', function(){ if (zi) applyZoom(0, true); });
 
   function draw(){
