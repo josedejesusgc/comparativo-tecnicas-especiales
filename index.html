@@ -406,6 +406,20 @@ body { background: radial-gradient(120% 80% at 50% 0%, #16264a 0%, #0f1a31 45%, 
   .wrap > h1 { border: 0; padding: 0; background: #fff; }
   .leyenda { border: 0; border-top: 1px solid #ccc; background: #fff; }
 }
+/* MARGEN LATERAL MÓVIL 2026-12-11: deja ver el fondo animado a ambos lados de las tarjetas */
+@media (max-width: 768px) {
+  body { padding: 14px 16px 28px; }
+  .wrap > h1 { border-radius: 14px; padding: 12px 14px; margin: 0 0 12px; }
+  .box, details.acc { border-radius: 14px; }
+  .box { padding: 14px; }
+  details.acc > summary.acc-s { border-radius: 14px; padding: 12px 14px; }
+  details.acc[open] > summary.acc-s { border-radius: 14px 14px 0 0; }
+  .acc-b { padding: 10px 10px 2px; }
+  .ante { border-radius: 14px; }
+  .leyenda { border-radius: 14px; padding: 10px 14px; }
+  .acc-b .ctl.stk { margin-left: -10px; margin-right: -10px; }
+  .box, details.acc, .leyenda, .wrap > h1 { box-shadow: 0 1px 3px rgba(0,0,0,.32), 0 14px 34px -10px rgba(0,0,0,.65); }
+}
 </style>
 </head>
 <body>
